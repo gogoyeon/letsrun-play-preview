@@ -1,0 +1,126 @@
+
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  --yellow-100:#FFFDF2; --yellow-200:#FFF9DB; --yellow-300:#FFF4B8;
+  --yellow-400:#FFF08E; --yellow-500:#FFEC58; --yellow-600:#D8C83F;
+  --yellow-700:#A2941D; --yellow-800:#827821; --yellow-900:#595113;
+
+  --coral-100:#FFF4F0; --coral-200:#FFE3DA; --coral-300:#FFC2AF;
+  --coral-400:#FF9C78; --coral-500:#FF7E56; --coral-600:#E7633D;
+  --coral-700:#C14A28; --coral-800:#93341A; --coral-900:#64210F;
+
+  --ground-100:#FFF7EE; --ground-200:#FCE8CF; --ground-300:#F8D19F;
+  --ground-400:#F4BE79; --ground-500:#F0B365; --ground-600:#D79745;
+  --ground-700:#AE7126; --ground-800:#80531A; --ground-900:#573712;
+
+  --green-100:#F3FDF1; --green-200:#DDF9D8; --green-300:#B9F2B0;
+  --green-400:#99EC8C; --green-500:#89EA7A; --green-600:#67C85A;
+  --green-700:#438F39; --green-800:#2F6529; --green-900:#1F431B;
+
+  --c-event:   var(--yellow-500);  --c-event-deep:   var(--yellow-700);  --c-event-bg:   var(--yellow-100);
+  --c-season:  var(--coral-500);   --c-season-deep:  var(--coral-700);   --c-season-bg:  var(--coral-100);
+  --c-exp:     var(--ground-500);  --c-exp-deep:     var(--ground-700);  --c-exp-bg:     var(--ground-100);
+  --c-fac:     var(--green-500);   --c-fac-deep:     var(--green-700);   --c-fac-bg:     var(--green-100);
+
+  --ink:  #1D1D1F;
+  --grey: #6B6B70;
+
+  --soft: #9A9AA0;
+  --line: #E5E5E7;
+  --bg:   #F6F6F4;
+  --fill-neutral:#EDEDEF;
+  --white:#FFFFFF;
+  --neut-thumb:#D9D1BF;
+  --icon-bg:#F2F2F7;
+  --cta-green:#97FC85;
+
+  --fs-page-title: 26px;
+  --fs-group-title: 22px;
+  --fs-subgroup-title: 20px;
+  --fs-detail-title: var(--fs-page-title);
+  --fs-card-lg: 26px;
+  --fs-h1:      24px;
+  --fs-h2:      22px;
+  --fs-h3:      18px;
+  --fs-card:    17px;
+  --fs-card-title: 18px;
+  --fs-body-lg: 16px;
+  --fs-body:    15px;
+  --fs-body-sm: 14px;
+  --fs-label:   13px;
+  --fs-caption: 12px;
+  --fs-badge:   12px;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold:600;
+  --fw-bold:    700;
+
+  --lh-base:  1.5;
+  --lh-body:  1.6;
+
+  --sp-4: 16px; --sp-6: 24px;
+
+  --container: 1280px;
+
+  --pad-page: clamp(20px, 5.556vw, 80px);
+  --gap-section: 72px;
+  --gap-block: 96px;
+  --gap-card: 32px;
+  --hero-ratio-desk: 7/5;
+
+  --content-card-media-ratio: 420/280;
+  --row-thumb: clamp(112px,35vw,132px);
+  --row-gap: 14px;
+
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-card: 10px;
+  --r-media: 14px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-hero: 16px;
+  --r-full: 999px;
+
+  --shadow-fab: 0 4px 12px rgba(0,0,0,.14);
+  --overlay-hero: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.66) 100%);
+  --glass: rgba(255,255,255,.20);
+  --glass-active: rgba(255,255,255,.36);
+  --glass-chip: rgba(255,255,255,.13);
+
+  --dur-fast: .15s;
+  --dur-base: .2s;
+  --dur-slow: .3s;
+  --ease-move: cubic-bezier(.2,.8,.2,1);
+  --ease-fade: ease;
+}
+
+@media (max-width:997px) {
+  :root {
+
+    --fs-h1: 20px;
+    --fs-h2: 19px;
+    --fs-h3: 16px;
+    --fs-card-lg: 20px;
+    --fs-page-title: 22px;
+    --fs-group-title: 18px;
+    --fs-subgroup-title: 14px;
+    --fs-card-title: 16px;
+    --pad-page: 16px;
+    --gap-section: 40px;
+    --gap-block: 48px;
+    --gap-card: 12px;
+    --r-hero: 12px;
+  }
+}
+
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:var(--dur-base)}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

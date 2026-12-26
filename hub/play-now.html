@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLAY NOW · 렛츠런 PLAY</title>
+
+<link rel="preload" href="../assets/fonts/A2Z-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+
+<link rel="stylesheet" href="../tokens.css?v=261226ab">
+<link rel="stylesheet" href="../common/icons.css?v=261226ab">
+<link rel="stylesheet" href="../home/home.css?v=261226ab">
+<link rel="stylesheet" href="../common/calendar.css?v=261226ab">
+<link rel="stylesheet" href="hub.css?v=261226ab">
+<link rel="stylesheet" href="../detail/detail.css?v=261226ab">
+<link rel="stylesheet" href="play-now.css?v=261226ab">
+</head>
+<body data-auth="guest">
+
+<header class="gnb" id="gnb">
+  <div class="gnb__inner">
+    <a class="gnb__logo" href="../home/index.html"><img src="../assets/logo/logo_color.svg" alt="렛츠런파크 PLAY"></a>
+    <nav class="gnb__menu" aria-label="주요 메뉴">
+      <a href="../hub/play-now.html" class="is-active" aria-current="page">PLAY NOW</a>
+      <a class="only-desk" href="../collection/collection.html?topic=experience" data-gnb-archive>모아보기</a>
+      <div class="gnb-dd" id="visitInfoDD">
+        <button type="button" class="gnb-dd__trigger" id="visitInfoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="visitInfoPanel" aria-label="방문정보 지역 선택">
+          방문정보
+          <i class="ico ico--chevron-down chip__caret" id="visitInfoCaret" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="gnb__right">
+      <a class="gnb__corp" href="https://todayrace.kra.co.kr/main.do" target="_blank" rel="noopener" aria-label="e오늘의경주, 새 창 열림">
+        <span class="gnb__corp__label">e오늘의경주</span>
+        <i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i>
+      </a>
+      <a class="gnb__icon gnb__icon--login" data-login-trigger href="https://www.kra.co.kr/memb/login.do" target="_blank" rel="noopener" aria-label="로그인, 새 창 열림">
+        <i class="ico ico--user" aria-hidden="true"></i>
+      </a>
+      <button class="gnb__icon gnb__icon--search" aria-label="검색">
+        <i class="ico ico--search" aria-hidden="true"></i>
+        <span class="gnb__search-label" aria-hidden="true">행사·체험·시설 검색</span>
+      </button>
+    </div>
+  </div>
+  <ul class="gnb-dd__panel" id="visitInfoPanel" hidden>
+    <li><a href="https://naver.me/xv3DH0fv" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/xeASgj52" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/5jJHvxwE" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/5wrZGnYF" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/xLWVjQCd" target="_blank" rel="noopener noreferrer" aria-label="제주목장 방문정보, 새 창 열림">제주목장<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+  </ul>
+</header>
+
+<div class="notice notice--home" role="status" hidden
+     data-notice-site data-notice-id="free-entry-customer-thanks-20261227" data-notice-version="1"
+     data-notice-end="2026-12-27">
+  <span class="notice__badge">안내</span>
+  <a class="notice__text notice__link" href="../detail/detail-customer-thanks.html">고객감사제 기간(12.18.~27.) 한국마사회 렛츠런파크 <b>무료입장</b></a>
+  <button class="notice__close" aria-label="공지 닫기"><i class="ico ico--close ico-svg" aria-hidden="true"></i></button>
+</div>
+
+<main>
+
+<section class="section container wson-main">
+  <header class="section__head">
+
+   <div class="section__head__top wson-head">
+    <h1 class="sr-only-desk">전체 일정</h1>
+
+    <div class="filter-line filter-line--lead wson-filterbar">
+     <span class="filter-line__label">지역</span>
+     <div class="filter-line__opts" id="wsonRegionChips" role="group" aria-label="공원 선택"></div>
+    </div>
+   </div>
+  </header>
+
+  <div class="wson-layout">
+
+    <div class="wson-list-col">
+
+      <div class="wson-group" id="wsonNowGroup" hidden>
+        <h2 class="wson-group__title">이번 주</h2>
+        <div class="wson-list" id="wsonNowList"></div>
+      </div>
+
+      <div class="wson-group" id="wsonUpcomingGroup" hidden>
+        <h2 class="wson-group__title">다가오는 행사</h2>
+        <div class="wson-list" id="wsonUpcomingList"></div>
+      </div>
+
+      <div class="wson-group" id="wsonDayGroup" hidden>
+        <h2 class="wson-group__title" id="wsonDayTitle"></h2>
+        <div class="wson-list" id="wsonDayList"></div>
+      </div>
+      <p class="rail__empty empty-note" id="wsonEmpty" hidden><img class="empty-note__malma" src="../assets/img/malma/malma-smile.png" alt="" width="641" height="700"><strong class="empty-note__title">고른 조건의 일정은 아직 준비 중이에요</strong><span class="empty-note__desc">더 재미있는 일정으로 곧 찾아올게요</span></p>
+
+      <div id="weekly">
+        <h2 class="wson-group__title">매주 운영하는 곳</h2>
+
+        <div class="wson-daynav wson-daynav--m" aria-label="운영 요일 바로가기">
+          <div class="wson-daynav__list chips" id="weeklyNavM"></div>
+        </div>
+        <div id="weeklyGroups"></div>
+      </div>
+
+      <p class="wson-archive"><a class="section__more" href="../collection/collection.html?topic=event" aria-label="지난 행사 보기">지난 행사 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a></p>
+    </div>
+
+    <aside class="wson-cal" aria-label="월별 캘린더">
+      <div class="wson-cal__box">
+
+        <button type="button" class="btn btn--outline wson-cal__reset" id="wsonCalReset" hidden>전체 일정 다시 보기</button>
+        <div class="cal-nav">
+          <div class="cal-nav__group">
+            <button type="button" class="cal-nav__btn" id="wsonCalPrev" aria-label="이전 달">‹</button>
+            <span class="cal-nav__label" id="wsonCalLabel"></span>
+            <button type="button" class="cal-nav__btn" id="wsonCalNext" aria-label="다음 달">›</button>
+          </div>
+          <div class="cal-nav__side">
+            <button type="button" class="chip cal-nav__today" id="wsonCalToday" aria-label="오늘 일정 보기">오늘</button>
+          </div>
+        </div>
+        <div class="cal-weekdays"><span>월<span class="cal-wd-tail">요일</span></span><span>화<span class="cal-wd-tail">요일</span></span><span>수<span class="cal-wd-tail">요일</span></span><span>목<span class="cal-wd-tail">요일</span></span><span>금<span class="cal-wd-tail">요일</span></span><span>토<span class="cal-wd-tail">요일</span></span><span>일<span class="cal-wd-tail">요일</span></span></div>
+        <div class="cal-grid" id="wsonCalGrid" role="grid" aria-label="월별 날짜"></div>
+
+        <div class="wson-striprow" role="group" aria-label="날짜로 보기">
+          <button type="button" class="wson-strip__day wson-strip__all" id="wsonCalAll" aria-pressed="true"><span class="wson-strip__dow" aria-hidden="true"></span><span class="wson-strip__num">전체</span></button>
+          <div class="wson-strip" id="wsonCalStrip"></div>
+        </div>
+        <p class="wson-cal__hint">날짜를 누르면 그날 일정만 보여줍니다.</p>
+
+        <button type="button" class="wson-cal__fold" id="wsonCalFold" aria-expanded="false" aria-controls="wsonCalGrid" aria-label="한 달 달력 펼치기"><i class="ico ico--chevron-down" aria-hidden="true"></i></button>
+      </div>
+
+      <div class="wson-daynav wson-daynav--desk" aria-label="상설 프로그램 운영 요일 바로가기">
+        <div class="wson-cal__box">
+          <p class="wson-daynav__title">상설 프로그램 운영 요일</p>
+          <div class="wson-daynav__list" id="weeklyNav"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="../assets/logo/logo_color.svg" alt="렛츠런파크 PLAY">
+        <p class="footer__slogan">말과 함께 렛츠런플레이!</p>
+      </div>
+      <div class="footer__cols only-desk-flex">
+        <div><h4>둘러보기</h4><a href="../home/index.html">홈</a><a href="../hub/play-now.html">PLAY NOW</a><a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회 기업 홈페이지, 새 창 열림">한국마사회 ↗</a></div>
+        <div><h4>방문</h4><p class="footer__cols__label">방문정보</p><a class="footer__cols__region" href="https://naver.me/xv3DH0fv" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울</a><a class="footer__cols__region" href="https://naver.me/xeASgj52" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남</a><a class="footer__cols__region" href="https://naver.me/5jJHvxwE" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주</a><a class="footer__cols__region" href="https://naver.me/5wrZGnYF" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천</a><a class="footer__cols__region" href="https://naver.me/xLWVjQCd" target="_blank" rel="noopener noreferrer" aria-label="제주목장 방문정보, 새 창 열림">제주목장</a></div>
+        <div><h4>채널</h4><a href="https://www.instagram.com/letsrunpark_official/" target="_blank" rel="noopener">인스타그램 ↗</a><a href="https://www.youtube.com/channel/UCtQKRrdmBnHGV1D4dCMD7-g" target="_blank" rel="noopener">유튜브 ↗</a><a href="https://blog.naver.com/letsrun2014" target="_blank" rel="noopener">블로그 ↗</a></div>
+      </div>
+    </div>
+    <div class="footer__links only-mob-flex">
+      <a href="https://www.instagram.com/letsrunpark_official/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCtQKRrdmBnHGV1D4dCMD7-g" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://blog.naver.com/letsrun2014" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회 기업 홈페이지, 새 창 열림">한국마사회</a>
+    </div>
+    <hr class="footer__line">
+    <div class="footer__legal-grid">
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(서울) 한국마사회</p>
+          <p>(13822) 경기도 과천시 경마공원대로 107</p>
+          <p>사업자번호 : 138-82-00451 | 통신판매업신고 : 2010-경기과천-0105호</p>
+        </div>
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(부경) 한국마사회</p>
+          <p>(46745) 부산광역시 강서구 가락대로 929</p>
+          <p>사업자번호 : 606-82-07734 | 통신판매업신고 : 2013-부산강서-0029호</p>
+        </div>
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(제주) 한국마사회</p>
+          <p>(11366) 제주특별자치도 제주시 애월읍 평화로 2144</p>
+          <p>사업자번호 : 616-82-06300</p>
+        </div>
+      <div class="footer__legal-col">
+        <p class="footer__legal-title">(영천) 한국마사회</p>
+        <p>(33873) 경상북도 영천시 금호읍 경마공원로 1</p>
+        <p>사업자번호 : 783-82-00789</p>
+      </div>
+        <div class="footer__legal-col footer__legal-col--phone">
+          <p>렛츠런파크 고객센터</p>
+          <p class="footer__phone">1566-3333</p>
+          <p class="footer__sub">렛츠런파크 경마정보</p>
+          <p class="footer__phone">1566-9977</p>
+        </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__policy">
+        <a href="https://www.kra.co.kr/board/op/smypg06.do" target="_blank" rel="noopener" aria-label="이용약관, 새 창 열림">이용약관</a>
+        <a href="https://www.kra.co.kr/my/pv/epv01.do?menuId=smypg_smypg11" class="footer__policy--strong" target="_blank" rel="noopener" aria-label="개인정보처리방침, 새 창 열림">개인정보처리방침</a>
+        <a href="https://www.kra.co.kr/board/co/skr0672.do" target="_blank" rel="noopener" aria-label="사규, 제·개정 예고, 규제개선 건의, 새 창 열림">사규, 제·개정 예고, 규제개선 건의</a>
+      </div>
+      <p class="footer__copy">© Copyright 2026 KRA Corporation All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack">
+
+  <a class="fab fab--event" data-promo="stamp-tour" data-show-from="2026-11-21" data-show-until="2026-12-20" hidden href="https://www.kra.co.kr/stamptour/stamptourMain.do" target="_blank" rel="noopener" aria-label="서울 스탬프투어 참여하기, 새 창 열림">
+      <span class="fab__chip">서울</span>
+      <i class="ico ico--stamp" aria-hidden="true"></i>
+      <span class="fab__label">스탬프투어</span>
+  </a>
+</div>
+
+<script src="../common/schedule-data.js?v=261226ab"></script>
+<script src="../common/theme-data.js?v=261226ab"></script>
+<script src="../common/taxonomy-data.js?v=261226ab"></script>
+<script src="../common/content-data.js?v=261226ab"></script>
+<script src="../common/weekly-data.js?v=261226ab"></script>
+<script src="../home/home.js?v=261226ab"></script>
+<script src="../common/timed-show.js?v=261226ab"></script>
+<script src="../common/analytics.js?v=261226ab"></script>
+<script>
+
+(function () {
+  "use strict";
+  var DATA = window.SCHEDULE_DATA || [];
+  var DOW = "일월화수목금토";
+
+  var state = { region: "all", date: null };
+
+  var nowGroup = document.getElementById("wsonNowGroup");
+  var nowList = document.getElementById("wsonNowList");
+  var upGroup = document.getElementById("wsonUpcomingGroup");
+  var upList = document.getElementById("wsonUpcomingList");
+  var dayGroup = document.getElementById("wsonDayGroup");
+  var dayList = document.getElementById("wsonDayList");
+  var dayTitle = document.getElementById("wsonDayTitle");
+  var empty = document.getElementById("wsonEmpty");
+  var resetBtn = document.getElementById("wsonCalReset");
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function localDateStr(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+
+  var FOLD = 4;
+  function withReserve(rowHTML, id, title, url, regionId) {
+    var attr = regionId ? ' data-region="' + regionId + '"' : "";
+
+    var offItem = url && window.contentOffStatus && window.getSearchableContent ? window.getSearchableContent().filter(function (c) { return c.contentId === id; })[0] : null;
+    if (offItem && window.contentOffStatus(offItem)) url = "";
+    if (!url) return regionId ? rowHTML.replace('<a class="wson-item', '<a' + attr + ' class="wson-item') : rowHTML;
+    return '<div class="wson-row"' + attr + '>' + rowHTML +
+      '<a class="btn wson-row__reserve" href="' + url + '" target="_blank" rel="noopener" data-reserve-id="' + id + '" aria-label="' + title + ' 예약하기, 새 창 열림">예약</a></div>';
+  }
+  function foldList(listEl, unit) {
+    var old = listEl.parentNode.querySelector(".wson-more");
+    if (old) old.parentNode.removeChild(old);
+    var rows = Array.prototype.slice.call(listEl.children);
+    if (rows.length <= FOLD) return;
+    rows.slice(FOLD).forEach(function (r) { r.hidden = true; });
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn--outline wson-more";
+    btn.innerHTML = (rows.length - FOLD) + (unit || "건") + ' 더 보기<i class="ico ico--chevron-down" aria-hidden="true"></i>';
+    btn.addEventListener("click", function () {
+
+      var host = btn.parentNode;
+      function change() { rows.forEach(function (r) { r.hidden = false; }); host.removeChild(btn); }
+      if (window.motionResize) window.motionResize(host, change); else change();
+    });
+    listEl.parentNode.insertBefore(btn, listEl.nextSibling);
+  }
+
+  function itemHTML(item, inWeekGroup) {
+    var d = new Date(item.date + "T00:00:00");
+
+    var dateLabel = window.cardDateRange(item.date, item.endDate);
+
+    if (item.dateLabelOverride) dateLabel = item.dateLabelOverride;
+    var dateLabelFull = dateLabel + (item.time && item.time !== "00:00" ? " " + item.time : "");
+
+    var computedStatus = (typeof window.scheduleDisplayStatus === "function") ? window.scheduleDisplayStatus(item)
+      : (typeof window.scheduleDdayStatus === "function") ? window.scheduleDdayStatus(item) : item.status;
+
+    var statusBadge = (inWeekGroup === true && window.statusLabelOf && window.statusLabelOf(computedStatus) === "이번주") ? "" : window.statusBadgeHTML(computedStatus);
+    var catTag = '<span class="tag tag--cat ' + window.categoryBadgeClass(item.category) + '">' + item.category + '</span>';
+    var entry = (window.CONTENT_DATA || []).filter(function (c) { return c.contentId === item.id; })[0];
+    var thumb = window.contentThumb ? window.contentThumb(item.id) : { src: entry ? entry.image : "", poster: false };
+    var cover = thumb.src;
+
+    var mediaStyle = cover ? ' style="--img:url(' + cover + ')"' : "";
+    var desc = item.description
+      ? '<p class="wson-item__desc">' + item.description + '</p>'
+      : "";
+
+    return withReserve(
+      '<a class="wson-item" href="' + item.url + '"' + (/^https?:\/\//i.test(item.url) ? ' target="_blank" rel="noopener"' : '') + ' data-id="' + item.id + '" aria-label="' + item.title + ', ' + dateLabelFull + ', 렛츠런파크 ' + item.region + '">' +
+        '<div class="wson-item__body">' +
+          '<p class="wson-item__date">' + (window.metaIconHTML ? window.metaIconHTML("date") : "") + dateLabel + '</p>' +
+          '<h3 class="wson-item__title">' + item.title + '</h3>' +
+          desc +
+          '<div class="wson-item__foot">' + statusBadge + '</div>' +
+        '</div>' +
+        '<div class="wson-item__media' + (thumb.poster ? " is-poster" : "") + '"' + mediaStyle + '>' +
+          '<span class="card__media-badges"><span class="card-region-badge">' + item.region + '</span>' + catTag + '</span>' +
+        '</div>' +
+      '</a>',
+      item.id, item.title, item.reservationUrl || (entry && entry.reservationUrl) || "");
+  }
+
+  function expItemHTML(w, today) {
+    var e = w.entry;
+    var catTag = '<span class="tag tag--cat ' + window.categoryBadgeClass(e.category) + '">' + e.category + '</span>';
+    var todayBadge = (today && window.weeklyOperatesOn(w, today) && !(window.contentOffStatus && window.contentOffStatus(e, today)))
+      ? '<span class="badge badge--on" title="등록된 운영요일 기준">오늘 운영</span>' : "";
+    var mediaStyle = e.image ? ' style="--img:url(' + e.image + ')"' : "";
+    var desc = e.shortDescription ? '<p class="wson-item__desc">' + e.shortDescription + '</p>' : "";
+    var hours = e.hoursSummary || "";
+    return withReserve(
+      '<a class="wson-item wson-item--exp" href="' + e.detailUrl + '" data-id="' + e.contentId + '" aria-label="' + e.title + (hours ? ', ' + hours : '') + ', 렛츠런파크 ' + e.region + '">' +
+        '<div class="wson-item__body">' +
+          '<p class="wson-item__date">' + (hours && window.metaIconHTML ? window.metaIconHTML("date") : "") + hours + '</p>' +
+          '<h3 class="wson-item__title">' + e.title + '</h3>' +
+          desc +
+          '<div class="wson-item__foot">' + todayBadge + '</div>' +
+        '</div>' +
+        '<div class="wson-item__media"' + mediaStyle + '>' +
+          '<span class="card__media-badges"><span class="card-region-badge">' + e.region + '</span>' + catTag + '</span>' +
+        '</div>' +
+      '</a>',
+      e.contentId, e.title, e.reservationUrl || "", window.regionIdOf ? window.regionIdOf(e.region) : "");
+  }
+
+  window.__wsonProgramRow = expItemHTML;
+  window.__wsonFoldCount = FOLD;
+
+  function expThisWeek(today) {
+    if (typeof window.resolveWeeklyPrograms !== "function") return [];
+    return window.resolveWeeklyPrograms().filter(function (w) {
+      if (w.entry.category !== "체험") return false;
+      if (state.region !== "all" && w.entry.region !== window.regionLabelOf(state.region)) return false;
+      return window.weeklyOperatesThisWeek(w, today);
+    }).sort(function (a, b) {
+      var at = window.weeklyOperatesOn(a, today) ? 0 : 1, bt = window.weeklyOperatesOn(b, today) ? 0 : 1;
+      return at - bt;
+    });
+  }
+
+  function regionFiltered() {
+    return DATA.filter(function (item) {
+      return state.region === "all" || item.region === window.regionLabelOf(state.region);
+    });
+  }
+
+  function byDateAsc(a, b) {
+    var ad = a.date, bd = b.date;
+    return ad < bd ? -1 : ad > bd ? 1 : 0;
+  }
+
+  function setWeeklyDateMode(on) {
+    if (typeof window.__setWeeklyDateMode === "function") window.__setWeeklyDateMode(on);
+  }
+
+  function programsOn(dateStr, today) {
+    if (typeof window.resolveWeeklyPrograms !== "function" || dateStr < today) return [];
+    return window.resolveWeeklyPrograms().filter(function (w) {
+      if (state.region !== "all" && w.entry.region !== window.regionLabelOf(state.region)) return false;
+      return window.weeklyOperatesOn(w, dateStr);
+    });
+  }
+
+  function dayEntries(dateStr) {
+    var today0s = window.scheduleToday();
+    var progs = programsOn(dateStr, today0s);
+    var progIds = {};
+    (window.WEEKLY_PROGRAM_DATA || []).forEach(function (w) { progIds[w.contentId] = true; });
+
+    var contentById = {};
+    (window.getSearchableContent ? window.getSearchableContent() : []).forEach(function (c) { contentById[c.contentId] = c; });
+    function restsOn(i) {
+      var c = contentById[i.id];
+      return !!c && !(window.scheduleIsClosure && window.scheduleIsClosure(i)) && !!(window.contentOffStatus && window.contentOffStatus(c, dateStr));
+    }
+    var items = regionFiltered().filter(function (i) { return window.scheduleCoversDate(i, dateStr) && !(progIds[i.id] && (dateStr >= today0s || !i.endDate)) && !restsOn(i); }).sort(byDateAsc);
+    return { items: items, progs: progs, today: today0s };
+  }
+
+  function renderList() {
+    var base = regionFiltered();
+
+    if (state.date) {
+
+      var de = dayEntries(state.date), today0s = de.today, progs = de.progs, items = de.items;
+      var d = new Date(state.date + "T00:00:00");
+      var dayN = items.length + progs.length;
+      dayTitle.textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일 일정";
+
+      var badgeDay = state.date === today0s ? today0s : "";
+      dayList.innerHTML = items.map(itemHTML).join("") + progs.map(function (w) { return expItemHTML(w, badgeDay); }).join("");
+      dayGroup.hidden = dayN === 0;
+      foldList(dayList, "건");
+      nowGroup.hidden = true;
+      upGroup.hidden = true;
+      setWeeklyDateMode(true);
+      empty.hidden = dayN > 0;
+      empty.innerHTML = window.emptyNoteHTML("이 날은 일정이 없어요", "다른 날짜를 골라 보세요");
+      return;
+    }
+
+    dayGroup.hidden = true;
+    dayList.innerHTML = "";
+    setWeeklyDateMode(false);
+
+    var today = window.scheduleToday();
+    var live = base.filter(function (i) { return !window.scheduleIsEnded(i, today); });
+    var nowEvents = live.filter(function (i) { return window.scheduleInThisWeek(i, today); })
+      .sort(function (a, b) {
+        var ca = window.scheduleIsClosure(a) ? 1 : 0, cb = window.scheduleIsClosure(b) ? 1 : 0;
+        if (ca !== cb) return ca - cb;
+        var r = window.statusRank(a.status) - window.statusRank(b.status);
+        return r !== 0 ? r : byDateAsc(a, b);
+      });
+    var upItems = live.filter(function (i) { return !window.scheduleInThisWeek(i, today) && i.date > today; }).sort(byDateAsc);
+    var nowExps = expThisWeek(today);
+
+    var expIds = {};
+
+    (window.WEEKLY_PROGRAM_DATA || []).forEach(function (w) { expIds[w.contentId] = true; });
+    nowEvents = nowEvents.filter(function (i) { return !expIds[i.id] && !i.hideInHubNow; });
+
+    nowList.innerHTML = nowEvents.map(function (it) { return itemHTML(it, true); }).join("") + nowExps.map(function (w) { return expItemHTML(w, today); }).join("");
+    var nowN = nowEvents.length + nowExps.length;
+    nowGroup.hidden = nowN === 0;
+    foldList(nowList, "건");
+
+    upList.innerHTML = upItems.map(itemHTML).join("");
+    upGroup.hidden = upItems.length === 0;
+    foldList(upList, "건");
+
+    empty.hidden = (nowN + upItems.length) > 0;
+    empty.innerHTML = window.emptyNoteHTML("고른 조건의 일정은 아직 준비 중이에요", "더 재미있는 일정으로 곧 찾아올게요");
+  }
+
+  var today0 = new Date();
+  var calState = { year: today0.getFullYear(), month: today0.getMonth() };
+  var calLabel = document.getElementById("wsonCalLabel");
+  var calGrid = document.getElementById("wsonCalGrid");
+
+  var calBox = document.querySelector(".wson-cal__box");
+  var calStrip = document.getElementById("wsonCalStrip");
+  var allBtn = document.getElementById("wsonCalAll");
+  var foldBtn = document.getElementById("wsonCalFold");
+  var WD = "일월화수목금토";
+  var mqMob = window.matchMedia("(max-width: 997px)");
+
+  var DOT_MAX_DAYS = 14;
+  function spanDays(d) {
+    return Math.round((new Date(window.scheduleEndOf(d) + "T00:00:00") - new Date(d.date + "T00:00:00")) / 86400000) + 1;
+  }
+  function dotOn(base, dateStr) {
+    return base.some(function (d) {
+      if (!window.scheduleCoversDate(d, dateStr)) return false;
+      return window.scheduleEndOf(d) === d.date || (d.category === "행사" && spanDays(d) <= DOT_MAX_DAYS);
+    });
+  }
+  function isWkend(dt) { var g = dt.getDay(); return g === 5 || g === 6 || g === 0; }
+  function setLabel(y, m) { calLabel.textContent = y + "." + pad2(m + 1); }
+
+  function stripMode() { return mqMob.matches && !calBox.classList.contains("is-unfolded"); }
+
+  function paintSelection() {
+    Array.prototype.forEach.call(calGrid.querySelectorAll("[data-date]"), function (c) {
+      c.setAttribute("aria-selected", c.getAttribute("data-date") === state.date ? "true" : "false");
+    });
+    Array.prototype.forEach.call(calStrip.children, function (c) {
+      c.setAttribute("aria-pressed", c.getAttribute("data-date") === state.date ? "true" : "false");
+    });
+    allBtn.setAttribute("aria-pressed", state.date ? "false" : "true");
+    resetBtn.hidden = !state.date;
+    setStripTab(calStrip.querySelector('[aria-pressed="true"]') || calStrip.firstElementChild);
+  }
+  function pickDate(ds) {
+    state.date = (ds && state.date !== ds) ? ds : null;
+    renderStrip();
+    paintSelection();
+    renderList();
+    refreshLists();
+  }
+
+  function refreshLists() { if (window.motionRefresh) window.motionRefresh(document.querySelector(".wson-list-col")); }
+
+  function renderCalendar() {
+    var y = calState.year, m = calState.month;
+    var base = regionFiltered();
+    setLabel(y, m);
+
+    var startDow = (new Date(y, m, 1).getDay() + 6) % 7;
+    var daysInMonth = new Date(y, m + 1, 0).getDate();
+    var todayStr = localDateStr(new Date());
+
+    var html = "";
+    for (var i = 0; i < startDow; i++) html += "<span></span>";
+    for (var day = 1; day <= daysInMonth; day++) {
+      var dateStr = y + "-" + pad2(m + 1) + "-" + pad2(day);
+      var isToday = dateStr === todayStr;
+      html += '<button type="button" class="cal-day' + (isToday ? " is-today" : "") + '"' +
+        ' data-date="' + dateStr + '" role="gridcell" aria-selected="false">' +
+        day + (dotOn(base, dateStr) ? '<span class="cal-day__dot" aria-hidden="true"></span>' : "") +
+        '</button>';
+    }
+    calGrid.innerHTML = html;
+    renderStrip();
+    paintSelection();
+    syncStripLabel();
+  }
+  calGrid.addEventListener("click", function (e) {
+    var cell = e.target.closest ? e.target.closest("[data-date]") : null;
+    if (!cell) return;
+    var wasMobile = mqMob.matches;
+    pickDate(cell.getAttribute("data-date"));
+
+    if (wasMobile && state.date) {
+      setFold(false);
+      scrollStripTo(state.date);
+
+      var picked = calStrip.querySelector('[aria-pressed="true"]');
+      if (picked) picked.focus({ preventScroll: true });
+    }
+  });
+
+  allBtn.addEventListener("click", function () { pickDate(null); calStrip.scrollLeft = 0; syncStripLabel(); });
+  resetBtn.addEventListener("click", function () { pickDate(null); });
+
+  var STRIP_DAYS = 42;
+  var stripKey = "";
+  function renderStrip() {
+    var todayStr = localDateStr(today0);
+    function mondayOf(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7); }
+    var start = mondayOf(today0);
+    var end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + STRIP_DAYS - 1);
+    if (state.date && (state.date < localDateStr(start) || state.date > localDateStr(end))) {
+      start = mondayOf(new Date(state.date + "T00:00:00"));
+      end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + STRIP_DAYS - 1);
+    }
+    var key = localDateStr(start);
+    if (key === stripKey) { paintStripDots(); return; }
+    stripKey = key;
+    var html = "";
+    for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      var ds = localDateStr(d);
+      html += '<button type="button" class="wson-strip__day' + (ds === todayStr ? " is-today" : "") + (ds < todayStr ? " is-past" : "") + (isWkend(d) ? " is-wkend" : "") + '" data-date="' + ds + '" aria-pressed="false" tabindex="-1"' +
+        ' aria-label="' + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + '요일' + (ds === todayStr ? ", 오늘" : "") + '">' +
+        '<span class="wson-strip__dow" aria-hidden="true">' + WD[d.getDay()] + '</span>' +
+        '<span class="wson-strip__num" aria-hidden="true">' + d.getDate() + '</span>' +
+        '</button>';
+    }
+    calStrip.innerHTML = html;
+    calStrip.scrollLeft = 0;
+    paintStripDots();
+  }
+
+  function paintStripDots() {
+    var base = regionFiltered();
+    Array.prototype.forEach.call(calStrip.children, function (c) {
+      var dot = c.querySelector(".cal-day__dot"), has = dotOn(base, c.getAttribute("data-date"));
+      if (has && !dot) c.insertAdjacentHTML("beforeend", '<span class="cal-day__dot" aria-hidden="true"></span>');
+      else if (!has && dot) c.removeChild(dot);
+    });
+  }
+
+  function setStripTab(el) {
+    Array.prototype.forEach.call(calStrip.children, function (c) { c.tabIndex = c === el ? 0 : -1; });
+  }
+  calStrip.addEventListener("keydown", function (e) {
+    var cur = e.target.closest ? e.target.closest("[data-date]") : null, to = null;
+    if (!cur) return;
+    if (e.key === "ArrowRight") to = cur.nextElementSibling;
+    else if (e.key === "ArrowLeft") to = cur.previousElementSibling;
+    else if (e.key === "Home") to = calStrip.firstElementChild;
+    else if (e.key === "End") to = calStrip.lastElementChild;
+    if (!to) return;
+    e.preventDefault();
+    setStripTab(to);
+    to.focus();
+  });
+
+  function scrollStripTo(ds) {
+    var el = calStrip.querySelector('[data-date="' + ds + '"]');
+    if (!el) return;
+
+    var idx = Array.prototype.indexOf.call(calStrip.children, el);
+    var mon = calStrip.children[idx - idx % 7] || el;
+    calStrip.scrollLeft = mon.offsetLeft - calStrip.firstElementChild.offsetLeft;
+  }
+
+  function syncStripLabel() {
+    if (!stripMode() || !calStrip.firstElementChild) return;
+    var x0 = calStrip.firstElementChild.offsetLeft, x = calStrip.scrollLeft + 4, first = null;
+    Array.prototype.some.call(calStrip.children, function (c) {
+      if (c.offsetLeft - x0 + c.offsetWidth > x) { first = c; return true; }
+      return false;
+    });
+    if (!first) return;
+
+    var fi = Array.prototype.indexOf.call(calStrip.children, first);
+    first = calStrip.children[fi - fi % 7 + 3] || first;
+    var p = first.getAttribute("data-date").split("-");
+    var y = +p[0], m = +p[1] - 1;
+    if (y !== calState.year || m !== calState.month) { calState.year = y; calState.month = m; renderCalendar(); }
+  }
+  calStrip.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-date]") : null;
+    if (b) pickDate(b.getAttribute("data-date"));
+  });
+  calStrip.addEventListener("scroll", syncStripLabel, { passive: true });
+
+  function moveMonth(step) {
+    var t = new Date(calState.year, calState.month + step, 1);
+    calState.year = t.getFullYear(); calState.month = t.getMonth();
+    renderCalendar();
+  }
+  document.getElementById("wsonCalPrev").addEventListener("click", function () { moveMonth(-1); });
+  document.getElementById("wsonCalNext").addEventListener("click", function () { moveMonth(1); });
+
+  document.getElementById("wsonCalToday").addEventListener("click", function () {
+    var t = localDateStr(today0);
+    calState.year = today0.getFullYear();
+    calState.month = today0.getMonth();
+    renderCalendar();
+    if (state.date !== t) pickDate(t);
+    if (!mqMob.matches) return;
+    if (calBox.classList.contains("is-unfolded")) setFold(false);
+    calStrip.scrollLeft = 0;
+    syncStripLabel();
+  });
+
+  function setFold(open) {
+    var was = calBox.classList.contains("is-unfolded");
+    function change() {
+      calBox.classList.toggle("is-unfolded", open);
+      foldBtn.setAttribute("aria-expanded", String(open));
+      foldBtn.setAttribute("aria-label", open ? "날짜 줄로 접기" : "한 달 달력 펼치기");
+    }
+    if (was !== open && mqMob.matches && window.motionResize) window.motionResize(calBox, change); else change();
+    if (!open) {
+      syncStripLabel();
+
+      var top = calBox.getBoundingClientRect().top;
+      if (top < 64) window.scrollBy(0, top - 72);
+    }
+  }
+  foldBtn.addEventListener("click", function () { setFold(!calBox.classList.contains("is-unfolded")); });
+  if (mqMob.addEventListener) mqMob.addEventListener("change", syncStripLabel);
+
+  if (window.renderFilterChips) {
+    window.renderFilterChips(document.getElementById("wsonRegionChips"),
+      [{ value: "all", label: "전체" }].concat(window.activeRegions().map(function (r) { return { value: r.regionId, label: r.label }; })),
+      { attr: "data-region-chip", selected: "all", itemClass: "filter-line__opt", onSelect: function (v) {
+        state.region = v;
+        renderCalendar();
+        renderList();
+
+        if (typeof window.__filterWeeklyByRegion === "function") window.__filterWeeklyByRegion(v);
+        refreshLists();
+      } });
+  }
+
+  renderCalendar();
+  renderList();
+})();
+
+(function () {
+  "use strict";
+  var wrap = document.getElementById("weeklyGroups");
+  if (!wrap || typeof window.resolveWeeklyPrograms !== "function" || typeof window.__wsonProgramRow !== "function") return;
+
+  var DAY_LABEL = "일월화수목금토";
+  var DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
+
+  function sortDays(days) {
+    return DAY_ORDER.filter(function (d) { return days.indexOf(d) !== -1; });
+  }
+
+  function daysLabel(days) {
+    var s = sortDays(days);
+    var idxs = s.map(function (d) { return DAY_ORDER.indexOf(d); });
+    var contiguous = idxs.every(function (v, i) { return i === 0 || v === idxs[i - 1] + 1; });
+    var names = s.map(function (d) { return DAY_LABEL[d]; });
+    return (contiguous && names.length > 1)
+      ? names[0] + "~" + names[names.length - 1]
+      : names.join("·");
+  }
+  function pillsHTML(days) {
+    return '<span class="day-pills" role="img" aria-label="운영 요일: ' +
+      sortDays(days).map(function (d) { return DAY_LABEL[d] + "요일"; }).join(", ") + '">' +
+      DAY_ORDER.map(function (d) {
+        return '<span class="day-pill' + (days.indexOf(d) !== -1 ? " is-on" : "") + '" aria-hidden="true">' + DAY_LABEL[d] + '</span>';
+      }).join("") +
+      '</span>';
+  }
+
+  var groups = [], byKey = {};
+
+  window.resolveWeeklyPrograms().filter(function (it) { return window.weeklyOperatesThisWeek ? window.weeklyOperatesThisWeek(it) : true; }).forEach(function (it) {
+    var key = sortDays(it.days).join(",");
+    if (!byKey[key]) { byKey[key] = { days: it.days, items: [] }; groups.push(byKey[key]); }
+    byKey[key].items.push(it);
+  });
+  if (!groups.length) {
+
+    var ws = document.getElementById("weekly");
+    if (ws) ws.hidden = true;
+    var dn = document.querySelector(".wson-daynav--desk");
+    if (dn) dn.hidden = true;
+    return;
+  }
+
+  var TODAY = window.scheduleToday ? window.scheduleToday() : "";
+  var FOLD = window.__wsonFoldCount || 4;
+  wrap.innerHTML = groups.map(function (g, i) {
+    return '<div class="weekly-group" id="weeklyGroup-' + i + '">' +
+      '<header class="section__head section__head--sub"><div class="section__head__top">' +
+        '<h3>' + daysLabel(g.days) + ' 운영</h3>' +
+        '<div class="section__head__aside">' + pillsHTML(g.days) + '</div>' +
+      '</div></header>' +
+      '<div class="wson-list weekly-group__list">' + g.items.map(function (w) { return window.__wsonProgramRow(w, TODAY); }).join("") + '</div>' +
+      '<button type="button" class="btn btn--outline wson-more weekly-group__more" hidden></button>' +
+    '</div>';
+  }).join("");
+
+  var navs = [document.getElementById("weeklyNav"), document.getElementById("weeklyNavM")].filter(Boolean);
+  if (navs.length) {
+    var navHTML = groups.map(function (g, i) {
+
+      return '<button type="button" class="wson-daynav__item chip' + (i === 0 ? " is-selected" : "") + '" data-target="weeklyGroup-' + i + '">' +
+        '<span class="wson-daynav__day">' + daysLabel(g.days) + ' 운영</span>' +
+        '<span class="wson-daynav__count">' + g.items.length + '곳</span>' +
+      '</button>';
+    }).join("");
+    navs.forEach(function (nav) { nav.innerHTML = navHTML; });
+    var navM = document.getElementById("weeklyNavM");
+
+    if (navM && window.dragScroll) window.dragScroll(navM, window.NO_SNAP_DRAG);
+
+    var allItems = [];
+    navs.forEach(function (nav) {
+      allItems = allItems.concat(Array.prototype.slice.call(nav.querySelectorAll(".wson-daynav__item")));
+    });
+
+    var active = 0;
+    function rowsOf(i) {
+      var el = document.getElementById("weeklyGroup-" + i);
+      return el ? Array.prototype.slice.call(el.querySelectorAll(".weekly-group__list > *")) : [];
+    }
+
+    function layoutGroup(i) {
+      var g = groups[i], el = document.getElementById("weeklyGroup-" + i);
+      var n = 0;
+      rowsOf(i).forEach(function (r) {
+        var ok = wf.region === "all" || r.getAttribute("data-region") === wf.region;
+        r.hidden = !ok || (!g.expanded && n >= FOLD);
+        if (ok) n++;
+      });
+      var more = el ? el.querySelector(".weekly-group__more") : null;
+      if (more) {
+        more.hidden = g.expanded || n <= FOLD;
+        more.innerHTML = (n - FOLD) + '곳 더 보기<i class="ico ico--chevron-down" aria-hidden="true"></i>';
+      }
+      return n;
+    }
+    function setActive(idx) {
+      active = idx;
+      groups.forEach(function (_, i) {
+        var el = document.getElementById("weeklyGroup-" + i);
+        if (el) el.hidden = i !== idx || !groups[i].count;
+      });
+      allItems.forEach(function (b) {
+        b.classList.toggle("is-selected", b.getAttribute("data-target") === "weeklyGroup-" + idx);
+      });
+    }
+    groups.forEach(function (g, i) {
+      var el = document.getElementById("weeklyGroup-" + i);
+      var more = el ? el.querySelector(".weekly-group__more") : null;
+      if (more) more.addEventListener("click", function () {
+        function change() { g.expanded = true; layoutGroup(i); }
+        if (window.motionResize) window.motionResize(el, change); else change();
+      });
+    });
+    allItems.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var idx = Number(btn.getAttribute("data-target").split("-")[1]);
+        setActive(idx);
+        if (window.motionRefresh) window.motionRefresh(document.getElementById("weeklyGroup-" + idx));
+        var ws = document.getElementById("weekly");
+        var r = ws ? ws.getBoundingClientRect() : null;
+
+        if (r && (r.top < 0 || r.top > window.innerHeight * 0.6)) ws.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    var wf = { region: "all", dateMode: false };
+    function applyWeeklyFilters() {
+      var shown = 0, firstIdx = -1;
+      groups.forEach(function (g, i) {
+        g.count = layoutGroup(i);
+        allItems.forEach(function (b) {
+          if (b.getAttribute("data-target") !== "weeklyGroup-" + i) return;
+          b.hidden = !g.count;
+          var cnt = b.querySelector(".wson-daynav__count");
+          if (cnt) cnt.textContent = g.count + "곳";
+        });
+        if (g.count) { shown += g.count; if (firstIdx === -1) firstIdx = i; }
+      });
+      var ws = document.getElementById("weekly");
+      var dn = document.querySelector(".wson-daynav--desk");
+      var off = shown === 0 || wf.dateMode;
+      if (ws) ws.hidden = off;
+      if (dn) dn.hidden = off;
+
+      if (firstIdx !== -1) setActive(groups[active] && groups[active].count ? active : firstIdx);
+      return shown;
+    }
+    window.__setWeeklyDateMode = function (on) { wf.dateMode = !!on; return applyWeeklyFilters(); };
+    applyWeeklyFilters();
+    window.__filterWeeklyByRegion = function (region) { wf.region = region; return applyWeeklyFilters(); };
+  }
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+
+button.card--wide{border:0;background:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+
+.course-modal__box{max-width:720px}
+
+.modal__head h3.course-modal__title{font-size:26px;font-weight:700;color:var(--white);line-height:1.25}
+.sheet-modal .course-modal__box .modal__head{border-bottom:0;padding:32px 24px 26px}
+.sheet-modal .course-modal__box .modal__close{background:rgba(255,255,255,.22);color:var(--white)}
+.course-modal__info{flex:1;min-width:0;min-height:0;overflow-y:auto}
+.course-modal__summary{font-size:var(--fs-body-sm);color:var(--grey);margin-bottom:8px}
+.course-modal__count{font-size:var(--fs-label);color:var(--grey);margin-bottom:16px}
+
+@media (min-width:998px){
+  .sheet-modal .course-modal__box{height:auto;max-height:86vh}
+}
+
+.course-detail__spots{max-width:640px}
+
+.detail-section--inline{border-top:0;padding-block:0;margin-top:8px}
+
+#courseDetailMedia{display:flex;align-items:flex-end;padding:32px}
+.course-hero__name{font-size:clamp(28px,3vw,44px);font-weight:700;line-height:1.25;color:var(--white);word-break:keep-all}
+
+.course-empty{padding:120px var(--pad-page);text-align:center;color:var(--grey)}
+.course-empty__title{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.course-empty__action{margin-top:20px}

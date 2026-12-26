@@ -1,0 +1,9 @@
+
+
+.hub-place__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap-card)}
+.hub-place__grid .card--pick{width:auto}
+
+@media (max-width:997px){
+  .hub-place__grid{grid-template-columns:repeat(2,1fr)}
+}
+

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko" data-hero-bg="photo" data-hero-pc="cards" data-hero-cards="center">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+
+<script>
+
+  (function () {
+    var d = document.documentElement, m = /[?&]hero=(white|blur|photo|cards1|cards|center|wide)\b/.exec(location.search), v = m ? m[1] : null;
+    try { if (v) sessionStorage.setItem("lpHeroBg", v); else v = sessionStorage.getItem("lpHeroBg"); } catch (e) {}
+    if (v === "cards1") d.setAttribute("data-hero-cards", "even");
+    if (v === "cards") d.removeAttribute("data-hero-cards");
+    if (v === "wide" || v === "white" || v === "blur") { d.removeAttribute("data-hero-pc"); d.removeAttribute("data-hero-cards"); }
+    if (v === "cards" || v === "cards1" || v === "center" || v === "wide") v = "photo";
+    if (v === "white" || v === "blur" || v === "photo") d.setAttribute("data-hero-bg", v);
+    v = d.getAttribute("data-hero-bg");
+    var mob = window.matchMedia("(max-width:997px)").matches;
+    if ((v === "blur" || v === "photo") && mob) d.classList.add("is-header-dark");
+    if (mob) d.classList.add("is-search-entry-on");
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>렛츠런 PLAY · 홈</title>
+
+<meta name="description" content="렛츠런파크의 행사·체험·시설을 한눈에. 지금 즐길 수 있는 콘텐츠를 찾아보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="렛츠런 PLAY">
+<meta property="og:description" content="렛츠런파크의 행사·체험·시설을 한눈에. 지금 즐길 수 있는 콘텐츠를 찾아보세요.">
+<meta property="og:image" content="https://www.kra.co.kr/letsrunPlay/assets/logo/og-image.png">
+<link rel="canonical" href="https://www.kra.co.kr/letsrunPlay/home/index.html">
+<meta property="og:url" content="https://www.kra.co.kr/letsrunPlay/home/index.html">
+
+<link rel="preload" href="../assets/fonts/A2Z-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css?v=261226ab">
+<link rel="stylesheet" href="../common/icons.css?v=261226ab">
+<link rel="stylesheet" href="home.css?v=261226ab">
+<link rel="stylesheet" href="hero.css?v=261226ab">
+<link rel="stylesheet" href="home-pc.css?v=261226ab">
+<link rel="stylesheet" href="../common/calendar.css?v=261226ab">
+<link rel="stylesheet" href="../course/course.css?v=261226ab">
+</head>
+<body data-auth="guest">
+
+<header class="gnb" id="gnb">
+  <div class="gnb__inner">
+    <a class="gnb__logo" href="../home/index.html">
+      <span class="gnb__logo-mob only-mob-block">
+        <img class="gnb__logo-img gnb__logo-img--white" src="../assets/logo/logo_white.svg" alt="렛츠런파크 PLAY">
+        <img class="gnb__logo-img gnb__logo-img--color" src="../assets/logo/logo_color.svg" alt="" aria-hidden="true">
+      </span>
+      <img class="only-desk-block" src="../assets/logo/logo_color.svg" alt="렛츠런파크 PLAY">
+    </a>
+    <nav class="gnb__menu" aria-label="주요 메뉴">
+      <a href="../hub/play-now.html">PLAY NOW</a>
+      <a class="only-desk" href="../collection/collection.html?topic=experience" data-gnb-archive>모아보기</a>
+      <div class="gnb-dd" id="visitInfoDD">
+        <button type="button" class="gnb-dd__trigger" id="visitInfoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="visitInfoPanel" aria-label="방문정보 지역 선택">
+          방문정보
+          <i class="ico ico--chevron-down chip__caret" id="visitInfoCaret" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="gnb__right">
+      <a class="gnb__corp" href="https://todayrace.kra.co.kr/main.do" target="_blank" rel="noopener" aria-label="e오늘의경주, 새 창 열림">
+        <span class="gnb__corp__label">e오늘의경주</span>
+        <i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i>
+      </a>
+      <a class="gnb__icon gnb__icon--login" data-login-trigger href="https://www.kra.co.kr/memb/login.do" target="_blank" rel="noopener" aria-label="로그인, 새 창 열림">
+        <i class="ico ico--user" aria-hidden="true"></i>
+      </a>
+      <button class="gnb__icon gnb__icon--search" aria-label="검색">
+        <i class="ico ico--search" aria-hidden="true"></i>
+        <span class="gnb__search-label" aria-hidden="true">행사·체험·시설 검색</span>
+      </button>
+    </div>
+  </div>
+  <ul class="gnb-dd__panel" id="visitInfoPanel" hidden>
+    <li><a href="https://naver.me/xv3DH0fv" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/xeASgj52" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/5jJHvxwE" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/5wrZGnYF" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/xLWVjQCd" target="_blank" rel="noopener noreferrer" aria-label="제주목장 방문정보, 새 창 열림">제주목장<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+  </ul>
+</header>
+
+<div class="notice notice--home" role="status" hidden
+     data-notice-site data-notice-id="free-entry-customer-thanks-20261227" data-notice-version="1"
+     data-notice-end="2026-12-27">
+  <span class="notice__badge">안내</span>
+  <a class="notice__text notice__link" href="../detail/detail-customer-thanks.html">고객감사제 기간(12.18.~27.) 한국마사회 렛츠런파크 <b>무료입장</b></a>
+  <button class="notice__close" aria-label="공지 닫기"><i class="ico ico--close ico-svg" aria-hidden="true"></i></button>
+</div>
+
+<main>
+<h1 class="sr-only">렛츠런 PLAY 홈</h1>
+
+<section class="hero container">
+
+  <div class="hero__bg" aria-hidden="true"><div class="hero__bg-img"><i class="hero__bg-pic"></i><i class="hero__bg-glow"></i><i class="hero__bg-glow hero__bg-glow--b"></i></div><div class="hero__bg-img"><i class="hero__bg-pic"></i><i class="hero__bg-glow"></i><i class="hero__bg-glow hero__bg-glow--b"></i></div></div>
+  <div class="hero__banner" id="heroBanner">
+
+    <div class="hero__track" id="heroTrack"><span class="hero__slide hero__slide--hold" aria-hidden="true"></span></div>
+    <div class="hero__counter">
+      <button class="hero__step hero__step--prev" type="button" data-hero-step="-1" aria-label="이전 배너"><i class="ico ico--chevron-left" aria-hidden="true"></i></button>
+      <button class="hero__step hero__step--next" type="button" data-hero-step="1" aria-label="다음 배너"><i class="ico ico--chevron-right" aria-hidden="true"></i></button>
+      <span class="hero__progress" aria-hidden="true"><i></i></span>
+      <button class="hero__pause" id="heroPause" type="button" aria-label="자동 재생 일시정지"><i class="ico ico--pause ico-svg" aria-hidden="true"></i></button>
+      <span class="hero__num"><span id="heroIndex">1</span> / <span id="heroTotal">5</span></span>
+    </div>
+  </div>
+
+  <aside class="playnow" aria-label="PLAY NOW 일정">
+    <div class="playnow__head">
+      <h2 class="playnow__title"><span class="only-desk">PLAY NOW!</span><span class="only-mob">PLAY NOW!</span></h2>
+
+    </div>
+
+    <ol class="playnow__list" id="playnowList"></ol>
+
+    <a class="playnow__more-btn only-desk-flex" href="../hub/play-now.html" aria-label="PLAY NOW에서 전체 일정 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>
+  </aside>
+</section>
+
+<div class="home-tools">
+<div class="container only-mob-block search-entry-wrap">
+  <button type="button" class="search-entry" data-search-entry aria-label="검색 열기"><i class="ico ico--search" aria-hidden="true"></i><span class="search-entry__label">행사·체험·시설 검색</span></button>
+</div>
+
+<div class="container only-mob-block quickmenu-wrap">
+
+  <ul class="quickmenu quickmenu--row" aria-label="바로가기">
+    <li class="only-desk-block quickmenu__home"><a href="../home/index.html" class="is-active" aria-current="page">홈</a></li>
+    <li class="quickmenu__item--event"><a href="../collection/collection.html?topic=event"><span class="quickmenu__ico" aria-hidden="true"><i class="ico ico--qm-event" aria-hidden="true"></i></span><span class="quickmenu__label">행사</span></a></li>
+    <li class="quickmenu__item--experience"><a href="../collection/collection.html?topic=experience"><span class="quickmenu__ico" aria-hidden="true"><i class="ico ico--qm-experience" aria-hidden="true"></i></span><span class="quickmenu__label">체험</span></a></li>
+    <li class="quickmenu__item--places"><a href="../collection/collection.html?topic=places"><span class="quickmenu__ico" aria-hidden="true"><i class="ico ico--qm-places" aria-hidden="true"></i></span><span class="quickmenu__label">공간·시설</span></a></li>
+    <li class="quickmenu__item--sns"><a href="../collection/collection.html?topic=live"><span class="quickmenu__ico" aria-hidden="true"><i class="ico ico--qm-sns" aria-hidden="true"></i></span><span class="quickmenu__label">SNS</span></a></li>
+    <li class="quickmenu__item--kra"><a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회, 새 창 열림"><span class="quickmenu__ico" aria-hidden="true"><i class="ico ico--building" aria-hidden="true"></i></span><span class="quickmenu__label">한국마사회</span></a></li>
+  </ul>
+
+  <div class="sub-banners">
+  <a class="promo-band promo-band--stamp promo-band--side" data-promo="stamp-tour" data-show-from="2026-11-21" data-show-until="2026-12-20" hidden href="https://www.kra.co.kr/stamptour/stamptourMain.do" target="_blank" rel="noopener" aria-label="서울 스탬프투어, 4곳 돌고 15,000원 쿠폰 받기, 새 창 열림">
+    <span class="promo-band__body"><span class="promo-band__sub">서울 스탬프투어 · 12.20.(일)까지 토·일</span><span class="promo-band__text">4곳 돌고 15,000원 쿠폰 받기<i class="ico ico--chevron-right" aria-hidden="true"></i></span></span>
+    <img class="promo-band__malma" src="../assets/img/malma/band-stamp.png" alt="" width="367" height="376">
+  </a>
+  <a class="promo-band promo-band--crowd promo-band--side" id="crowdBand" data-crowd-link href="https://senhorse.mycafe24.com/?menuId=park01_park012_park0128" target="_blank" rel="noopener" aria-label="서울 식당혼잡도 보기, 새 창 열림">
+    <span class="promo-band__body"><span class="promo-band__sub">서울 식당혼잡도</span><span class="promo-band__text">지금 식당은 얼마나 붐빌까요?<i class="ico ico--chevron-right" aria-hidden="true"></i></span></span>
+    <img class="promo-band__malma" src="../assets/img/malma/band-crowd.png" alt="" width="300" height="376">
+  </a>
+  <a class="promo-band promo-band--first promo-band--side" href="https://www.youtube.com/watch?v=-_2hR_6s078&list=PLSDT8q3y0Vvq7gQHKve4jB9crdg6lxrO6" target="_blank" rel="noopener" aria-label="경주 관람이 처음이라면? 관람 안내 영상 보기, 새 창 열림">
+    <span class="promo-band__body"><span class="promo-band__sub">관람 안내 영상</span><span class="promo-band__text">경주 관람이 처음이라면?<i class="ico ico--chevron-right" aria-hidden="true"></i></span></span>
+    <img class="promo-band__malma" src="../assets/img/malma/band-first.png" alt="" width="272" height="376">
+  </a>
+  </div>
+  <div class="band-dots" aria-hidden="true"></div>
+</div>
+</div>
+
+<div class="home-divider" aria-hidden="true"></div>
+<div class="home-region" id="homeRegion">
+  <div class="container">
+    <div class="filter-line filter-line--lead">
+      <span class="filter-line__label">지역</span>
+      <div class="filter-line__opts" id="homeRegionChips" role="group" aria-label="공원 선택"></div>
+
+      <a class="promo-band promo-band--crowd promo-band--line" href="https://senhorse.mycafe24.com/?menuId=park01_park012_park0128" target="_blank" rel="noopener" aria-label="서울 식당혼잡도 보기, 새 창 열림">
+        <img class="promo-band__malma" src="../assets/img/malma/band-crowd.png" alt="" width="300" height="376">
+        <span class="promo-band__text">서울 식당혼잡도</span>
+        <span class="promo-band__go">지금 확인 <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="section container reserve-now" id="reserveNow" data-region-follow hidden>
+  <header class="section__head"><div class="section__head__top"><h2>바로 예약</h2></div></header>
+  <ol class="soon-list" id="reserveList"></ol>
+</section>
+
+<section class="today-board" id="todayBoard" aria-label="오늘의 렛츠런파크"></section>
+</div>
+
+<section class="section section--block container" data-region-follow>
+  <header class="section__head"><div class="section__head__top"><h2>체험 둘러보기</h2><a class="section__more" href="../collection/collection.html?topic=experience" aria-label="체험 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a></div><p>이번 주말, 직접 해보는 체험 프로그램</p></header>
+  <div class="rail rail--arrows rail--wide" id="expFeaturedRail" style="--media-h:240px" data-rail>
+    <div class="rail__track"></div>
+    <p class="rail__empty empty-note" hidden><img class="empty-note__malma" src="../assets/img/malma/malma-smile.png" alt="" width="641" height="700"><strong class="empty-note__title">선택한 지역의 체험은 아직 준비 중이에요</strong><span class="empty-note__desc">더 재미있는 즐길거리로 곧 찾아올게요</span></p>
+    <button class="rail__arrow rail__arrow--prev is-hidden" data-arrow="prev" aria-label="이전">
+      <i class="ico ico--chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="rail__arrow rail__arrow--next" data-arrow="next" aria-label="다음">
+      <i class="ico ico--chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <a class="section__more-btn" href="../collection/collection.html?topic=experience" aria-label="체험 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>
+</section>
+
+<section class="section section--block container" id="playgroundSection" data-region-follow>
+  <header class="section__head"><div class="section__head__top"><h2>Playground</h2><a class="section__more" href="../collection/collection.html?topic=places" aria-label="공간·시설 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a></div><p>쉬고 놀고 머무는 렛츠런파크의 공간</p></header>
+  <div class="rail rail--arrows rail--wide" id="playgroundRail" style="--media-h:270px" data-rail>
+    <div class="rail__track"></div>
+    <p class="rail__empty empty-note" hidden><img class="empty-note__malma" src="../assets/img/malma/malma-smile.png" alt="" width="641" height="700"><strong class="empty-note__title">선택한 지역의 공간은 아직 준비 중이에요</strong><span class="empty-note__desc">더 재미있는 즐길거리로 곧 찾아올게요</span></p>
+    <button class="rail__arrow rail__arrow--prev is-hidden" data-arrow="prev" aria-label="이전">
+      <i class="ico ico--chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="rail__arrow rail__arrow--next" data-arrow="next" aria-label="다음">
+      <i class="ico ico--chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <a class="section__more-btn" href="../collection/collection.html?topic=places" aria-label="공간·시설 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>
+</section>
+
+<section class="section section--block container" id="tasteSection" data-region-follow>
+  <header class="section__head"><div class="section__head__top"><h2>취향대로 둘러보기</h2><a class="section__more" href="../collection/collection.html?topic=taste" aria-label="취향별 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a></div><p>오늘 누구와 어떻게 보낼지로 골라 보세요</p></header>
+  <div class="chips chips--taste" id="tasteChips" role="tablist" aria-label="취향"></div>
+  <div class="rail rail--arrows rail--bleed rail--quad" id="tasteRail" style="--media-h:240px" data-rail data-taste-type="deck" data-taste-type-photo="deck">
+    <div class="rail__track"></div>
+    <p class="rail__empty empty-note" hidden><img class="empty-note__malma" src="../assets/img/malma/malma-smile.png" alt="" width="641" height="700"><strong class="empty-note__title">이 취향의 콘텐츠는 아직 준비 중이에요</strong><span class="empty-note__desc">더 재미있는 즐길거리로 곧 찾아올게요</span></p>
+    <button class="rail__arrow rail__arrow--prev is-hidden" data-arrow="prev" aria-label="이전">
+      <i class="ico ico--chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="rail__arrow rail__arrow--next" data-arrow="next" aria-label="다음">
+      <i class="ico ico--chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <a class="section__more-btn" href="../collection/collection.html?topic=taste" aria-label="취향별 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>
+</section>
+
+<section class="section section--block container" id="snsSection">
+  <header class="section__head">
+    <div class="section__head__top"><h2>SNS</h2><a class="section__more" href="../collection/collection.html?topic=live" aria-label="SNS 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a></div>
+  </header>
+
+  <div class="sns-grid" id="snsHomeGrid"></div>
+  <a class="section__more-btn" href="../collection/collection.html?topic=live" aria-label="SNS 전체 보기">전체 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>
+</section>
+
+<section class="section section--block container" id="visitInfo">
+  <div class="visit">
+    <h2 class="visit__title">방문정보</h2>
+
+    <ul class="visit__regions">
+      <li><a href="https://map.naver.com/p/entry/place/11882754?placePath=%2Fhome" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울</a></li>
+      <li><a href="https://map.naver.com/p/entry/place/12218567?placePath=%2Fhome" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남</a></li>
+      <li><a href="https://map.naver.com/p/entry/place/11816108?placePath=%2Fhome" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주</a></li>
+      <li><a href="https://map.naver.com/p/entry/place/2026652466?c=15.00,0,0,0,dh&placePath=%2Fhome%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202609041232%26locale%3Dko%26svcName%3Dmap_pcv5" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천</a></li>
+    </ul>
+    <ol class="visit__list">
+      <li class="visit__item">
+        <span class="visit__icon">
+          <i class="ico ico--ticket-tilt" aria-hidden="true"></i>
+        </span>
+        <div><p class="visit__label">입장 안내</p><p class="visit__value">렛츠런파크 금·토·일 2,000원(월·화 휴무)<br>한국마사회 제주목장 무료(월·화 휴무)<br>신용카드 불가</p></div>
+      </li>    </ol>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="../assets/logo/logo_color.svg" alt="렛츠런파크 PLAY">
+        <p class="footer__slogan">말과 함께 렛츠런플레이!</p>
+      </div>
+      <div class="footer__cols only-desk-flex">
+        <div><h4>둘러보기</h4><a href="../home/index.html">홈</a><a href="../hub/play-now.html">PLAY NOW</a><a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회 기업 홈페이지, 새 창 열림">한국마사회 ↗</a></div>
+        <div><h4>방문</h4><p class="footer__cols__label">방문정보</p><a class="footer__cols__region" href="https://naver.me/xv3DH0fv" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울</a><a class="footer__cols__region" href="https://naver.me/xeASgj52" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남</a><a class="footer__cols__region" href="https://naver.me/5jJHvxwE" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주</a><a class="footer__cols__region" href="https://naver.me/5wrZGnYF" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천</a><a class="footer__cols__region" href="https://naver.me/xLWVjQCd" target="_blank" rel="noopener noreferrer" aria-label="제주목장 방문정보, 새 창 열림">제주목장</a></div>
+        <div><h4>채널</h4><a href="https://www.instagram.com/letsrunpark_official/" target="_blank" rel="noopener">인스타그램 ↗</a><a href="https://www.youtube.com/channel/UCtQKRrdmBnHGV1D4dCMD7-g" target="_blank" rel="noopener">유튜브 ↗</a><a href="https://blog.naver.com/letsrun2014" target="_blank" rel="noopener">블로그 ↗</a></div>
+      </div>
+    </div>
+    <div class="footer__links only-mob-flex">
+      <a href="https://www.instagram.com/letsrunpark_official/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCtQKRrdmBnHGV1D4dCMD7-g" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://blog.naver.com/letsrun2014" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회 기업 홈페이지, 새 창 열림">한국마사회</a>
+    </div>
+    <hr class="footer__line">
+    <div class="footer__legal-grid">
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(서울) 한국마사회</p>
+          <p>(13822) 경기도 과천시 경마공원대로 107</p>
+          <p>사업자번호 : 138-82-00451 | 통신판매업신고 : 2010-경기과천-0105호</p>
+        </div>
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(부경) 한국마사회</p>
+          <p>(46745) 부산광역시 강서구 가락대로 929</p>
+          <p>사업자번호 : 606-82-07734 | 통신판매업신고 : 2013-부산강서-0029호</p>
+        </div>
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(제주) 한국마사회</p>
+          <p>(11366) 제주특별자치도 제주시 애월읍 평화로 2144</p>
+          <p>사업자번호 : 616-82-06300</p>
+        </div>
+      <div class="footer__legal-col">
+        <p class="footer__legal-title">(영천) 한국마사회</p>
+        <p>(33873) 경상북도 영천시 금호읍 경마공원로 1</p>
+        <p>사업자번호 : 783-82-00789</p>
+      </div>
+        <div class="footer__legal-col footer__legal-col--phone">
+          <p>렛츠런파크 고객센터</p>
+          <p class="footer__phone">1566-3333</p>
+          <p class="footer__sub">렛츠런파크 경마정보</p>
+          <p class="footer__phone">1566-9977</p>
+        </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__policy">
+        <a href="https://www.kra.co.kr/board/op/smypg06.do" target="_blank" rel="noopener" aria-label="이용약관, 새 창 열림">이용약관</a>
+        <a href="https://www.kra.co.kr/my/pv/epv01.do?menuId=smypg_smypg11" class="footer__policy--strong" target="_blank" rel="noopener" aria-label="개인정보처리방침, 새 창 열림">개인정보처리방침</a>
+        <a href="https://www.kra.co.kr/board/co/skr0672.do" target="_blank" rel="noopener" aria-label="사규, 제·개정 예고, 규제개선 건의, 새 창 열림">사규, 제·개정 예고, 규제개선 건의</a>
+      </div>
+      <p class="footer__copy">© Copyright 2026 KRA Corporation All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack">
+
+  <a class="fab fab--event" data-promo="stamp-tour" data-show-from="2026-11-21" data-show-until="2026-12-20" hidden href="https://www.kra.co.kr/stamptour/stamptourMain.do" target="_blank" rel="noopener" aria-label="서울 스탬프투어 참여하기, 새 창 열림">
+      <span class="fab__chip">서울</span>
+      <i class="ico ico--stamp" aria-hidden="true"></i>
+      <span class="fab__label">스탬프투어</span>
+  </a>
+</div>
+
+<div class="modal sheet-modal" id="coursePreviewModal" hidden>
+  <div class="modal__dim" data-close></div>
+  <div class="modal__box course-modal__box" role="dialog" aria-modal="true" aria-labelledby="coursePreviewTitle">
+    <header class="modal__head">
+      <h3 id="coursePreviewTitle" class="course-modal__title"></h3>
+      <button class="modal__close" data-close aria-label="닫기"><i class="ico ico--close ico-svg" aria-hidden="true"></i></button>
+    </header>
+    <div class="modal__body course-modal__body">
+      <div class="course-modal__info">
+        <p class="course-modal__summary" id="coursePreviewSummary"></p>
+        <p class="course-modal__count" id="coursePreviewCount"></p>
+        <div id="coursePreviewSpots"></div>
+      </div>
+    </div>
+    <footer class="modal__foot">
+      <a class="btn btn--dark btn--full" id="coursePreviewDetailLink" href="#">코스 자세히 보기</a>
+    </footer>
+  </div>
+</div>
+
+<script src="../common/schedule-data.js?v=261226ab"></script>
+<script src="../common/theme-data.js?v=261226ab"></script>
+<script src="../common/taxonomy-data.js?v=261226ab"></script>
+<script src="../common/content-data.js?v=261226ab"></script>
+<script src="../common/hero-data.js?v=261226ab"></script>
+<script src="../common/hub-featured-data.js?v=261226ab"></script>
+<script src="../common/pick-featured-data.js?v=261226ab"></script>
+<script src="../common/home-experience-data.js?v=261226ab"></script>
+<script src="../common/facility-grid-data.js?v=261226ab"></script>
+<script src="../common/taste-featured-data.js?v=261226ab"></script>
+<script src="../common/media-data.js?v=261226ab"></script>
+<script src="../common/weekly-data.js?v=261226ab"></script>
+<script src="../course/course-data.js?v=261226ab"></script>
+<script src="../course/course.js?v=261226ab"></script>
+<script src="home.js?v=261226ab"></script>
+<script src="hero-cards.js?v=261226ab"></script>
+<script src="../common/today-module.js?v=261226ab"></script>
+<script src="home-v7.js?v=261226ab"></script>
+<script src="../common/timed-show.js?v=261226ab"></script>
+<script src="../common/analytics.js?v=261226ab"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PARK LIVE · 렛츠런 PLAY</title>
+
+<link rel="preload" href="../assets/fonts/A2Z-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../tokens.css?v=261226ab">
+<link rel="stylesheet" href="../common/icons.css?v=261226ab">
+<link rel="stylesheet" href="../home/home.css?v=261226ab">
+<link rel="stylesheet" href="../common/calendar.css?v=261226ab">
+<link rel="stylesheet" href="hub.css?v=261226ab">
+<link rel="stylesheet" href="../detail/detail.css?v=261226ab">
+</head>
+<body data-auth="guest">
+
+<header class="gnb" id="gnb">
+  <div class="gnb__inner">
+    <a class="gnb__logo" href="../home/index.html"><img src="../assets/logo/logo_color.svg" alt="렛츠런파크 PLAY"></a>
+    <nav class="gnb__menu" aria-label="주요 메뉴">
+      <a href="../hub/play-now.html">PLAY NOW</a>
+      <a class="only-desk" href="../collection/collection.html?topic=experience" data-gnb-archive>모아보기</a>
+      <div class="gnb-dd" id="visitInfoDD">
+        <button type="button" class="gnb-dd__trigger" id="visitInfoBtn" aria-haspopup="true" aria-expanded="false" aria-controls="visitInfoPanel" aria-label="방문정보 지역 선택">
+          방문정보
+          <i class="ico ico--chevron-down chip__caret" id="visitInfoCaret" aria-hidden="true"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="gnb__right">
+      <a class="gnb__corp" href="https://todayrace.kra.co.kr/main.do" target="_blank" rel="noopener" aria-label="e오늘의경주, 새 창 열림">
+        <span class="gnb__corp__label">e오늘의경주</span>
+        <i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i>
+      </a>
+      <a class="gnb__icon gnb__icon--login" data-login-trigger href="https://www.kra.co.kr/memb/login.do" target="_blank" rel="noopener" aria-label="로그인, 새 창 열림">
+        <i class="ico ico--user" aria-hidden="true"></i>
+      </a>
+      <button class="gnb__icon gnb__icon--search" aria-label="검색">
+        <i class="ico ico--search" aria-hidden="true"></i>
+        <span class="gnb__search-label" aria-hidden="true">행사·체험·시설 검색</span>
+      </button>
+    </div>
+  </div>
+  <ul class="gnb-dd__panel" id="visitInfoPanel" hidden>
+    <li><a href="https://naver.me/xv3DH0fv" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/xeASgj52" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/5jJHvxwE" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/5wrZGnYF" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+    <li><a href="https://naver.me/xLWVjQCd" target="_blank" rel="noopener noreferrer" aria-label="제주목장 방문정보, 새 창 열림">제주목장<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i></a></li>
+  </ul>
+</header>
+
+<div class="notice notice--home" role="status" hidden
+     data-notice-site data-notice-id="free-entry-customer-thanks-20261227" data-notice-version="1"
+     data-notice-end="2026-12-27">
+  <span class="notice__badge">안내</span>
+  <a class="notice__text notice__link" href="../detail/detail-customer-thanks.html">고객감사제 기간(12.18.~27.) 한국마사회 렛츠런파크 <b>무료입장</b></a>
+  <button class="notice__close" aria-label="공지 닫기"><i class="ico ico--close ico-svg" aria-hidden="true"></i></button>
+</div>
+
+<main>
+
+<section class="section container">
+  <header class="section__head"><h1>추천 클립</h1></header>
+
+  <div class="nav-hero" id="clipHero">
+    <div class="nav-hero__banner" id="clipHeroBanner">
+      <div class="nav-hero__track" id="clipHeroTrack"></div>
+      <button class="nav-hero__arrow nav-hero__arrow--prev" id="clipHeroPrev" type="button" aria-label="이전 배너"><i class="ico ico--chevron-left" aria-hidden="true"></i></button>
+      <button class="nav-hero__arrow nav-hero__arrow--next" id="clipHeroNext" type="button" aria-label="다음 배너"><i class="ico ico--chevron-right" aria-hidden="true"></i></button>
+      <div class="hero__counter">
+        <button class="hero__pause" id="clipHeroPause" type="button" aria-label="자동 재생 일시정지"><i class="ico ico--pause ico-svg" aria-hidden="true"></i></button>
+        <span id="clipHeroIndex">1</span> / <span id="clipHeroTotal">3</span>
+      </div>
+    </div>
+  </div>
+  <p class="rail__empty" id="clipEmpty" hidden>선택한 카테고리의 영상이 아직 없습니다.</p>
+</section>
+
+<section class="section container">
+  <header class="section__head">
+    <h2>최신 현장 소식</h2>
+  </header>
+  <div class="chips" id="feedChannelChips">
+    <button class="chip is-selected" data-channel="all" aria-pressed="true">전체</button>
+    <button class="chip" data-channel="instagram" aria-pressed="false">인스타그램</button>
+    <button class="chip" data-channel="youtube" aria-pressed="false">유튜브</button>
+    <button class="chip" data-channel="blog" aria-pressed="false">블로그</button>
+  </div>
+  <div class="rail rail--arrows" style="--media-h:498px" data-rail>
+
+    <div class="rail__track" id="liveFeedRail"></div>
+    <button class="rail__arrow rail__arrow--prev is-hidden" data-arrow="prev" aria-label="이전">
+      <i class="ico ico--chevron-left" aria-hidden="true"></i>
+    </button>
+    <button class="rail__arrow rail__arrow--next" data-arrow="next" aria-label="다음">
+      <i class="ico ico--chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+  <p class="rail__empty" id="liveFeedEmpty" hidden>선택한 채널의 소식이 아직 없습니다.</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="../assets/logo/logo_color.svg" alt="렛츠런파크 PLAY">
+        <p class="footer__slogan">말과 함께 렛츠런플레이!</p>
+      </div>
+      <div class="footer__cols only-desk-flex">
+        <div><h4>둘러보기</h4><a href="../home/index.html">홈</a><a href="../hub/play-now.html">PLAY NOW</a><a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회 기업 홈페이지, 새 창 열림">한국마사회 ↗</a></div>
+        <div><h4>방문</h4><p class="footer__cols__label">방문정보</p><a class="footer__cols__region" href="https://naver.me/xv3DH0fv" target="_blank" rel="noopener noreferrer" aria-label="서울 방문정보, 새 창 열림">서울</a><a class="footer__cols__region" href="https://naver.me/xeASgj52" target="_blank" rel="noopener noreferrer" aria-label="부산경남 방문정보, 새 창 열림">부산경남</a><a class="footer__cols__region" href="https://naver.me/5jJHvxwE" target="_blank" rel="noopener noreferrer" aria-label="제주 방문정보, 새 창 열림">제주</a><a class="footer__cols__region" href="https://naver.me/5wrZGnYF" target="_blank" rel="noopener noreferrer" aria-label="영천 방문정보, 새 창 열림">영천</a><a class="footer__cols__region" href="https://naver.me/xLWVjQCd" target="_blank" rel="noopener noreferrer" aria-label="제주목장 방문정보, 새 창 열림">제주목장</a></div>
+        <div><h4>채널</h4><a href="https://www.instagram.com/letsrunpark_official/" target="_blank" rel="noopener">인스타그램 ↗</a><a href="https://www.youtube.com/channel/UCtQKRrdmBnHGV1D4dCMD7-g" target="_blank" rel="noopener">유튜브 ↗</a><a href="https://blog.naver.com/letsrun2014" target="_blank" rel="noopener">블로그 ↗</a></div>
+      </div>
+    </div>
+    <div class="footer__links only-mob-flex">
+      <a href="https://www.instagram.com/letsrunpark_official/" target="_blank" rel="noopener">인스타그램</a>
+      <a href="https://www.youtube.com/channel/UCtQKRrdmBnHGV1D4dCMD7-g" target="_blank" rel="noopener">유튜브</a>
+      <a href="https://blog.naver.com/letsrun2014" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.kra.co.kr" target="_blank" rel="noopener" aria-label="한국마사회 기업 홈페이지, 새 창 열림">한국마사회</a>
+    </div>
+    <hr class="footer__line">
+    <div class="footer__legal-grid">
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(서울) 한국마사회</p>
+          <p>(13822) 경기도 과천시 경마공원대로 107</p>
+          <p>사업자번호 : 138-82-00451 | 통신판매업신고 : 2010-경기과천-0105호</p>
+        </div>
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(부경) 한국마사회</p>
+          <p>(46745) 부산광역시 강서구 가락대로 929</p>
+          <p>사업자번호 : 606-82-07734 | 통신판매업신고 : 2013-부산강서-0029호</p>
+        </div>
+        <div class="footer__legal-col">
+          <p class="footer__legal-title">(제주) 한국마사회</p>
+          <p>(11366) 제주특별자치도 제주시 애월읍 평화로 2144</p>
+          <p>사업자번호 : 616-82-06300</p>
+        </div>
+      <div class="footer__legal-col">
+        <p class="footer__legal-title">(영천) 한국마사회</p>
+        <p>(33873) 경상북도 영천시 금호읍 경마공원로 1</p>
+        <p>사업자번호 : 783-82-00789</p>
+      </div>
+        <div class="footer__legal-col footer__legal-col--phone">
+          <p>렛츠런파크 고객센터</p>
+          <p class="footer__phone">1566-3333</p>
+          <p class="footer__sub">렛츠런파크 경마정보</p>
+          <p class="footer__phone">1566-9977</p>
+        </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__policy">
+        <a href="https://www.kra.co.kr/board/op/smypg06.do" target="_blank" rel="noopener" aria-label="이용약관, 새 창 열림">이용약관</a>
+        <a href="https://www.kra.co.kr/my/pv/epv01.do?menuId=smypg_smypg11" class="footer__policy--strong" target="_blank" rel="noopener" aria-label="개인정보처리방침, 새 창 열림">개인정보처리방침</a>
+        <a href="https://www.kra.co.kr/board/co/skr0672.do" target="_blank" rel="noopener" aria-label="사규, 제·개정 예고, 규제개선 건의, 새 창 열림">사규, 제·개정 예고, 규제개선 건의</a>
+      </div>
+      <p class="footer__copy">© Copyright 2026 KRA Corporation All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="fab-stack">
+
+  <a class="fab fab--event" data-promo="stamp-tour" data-show-from="2026-11-21" data-show-until="2026-12-20" hidden href="https://www.kra.co.kr/stamptour/stamptourMain.do" target="_blank" rel="noopener" aria-label="서울 스탬프투어 참여하기, 새 창 열림">
+      <span class="fab__chip">서울</span>
+      <i class="ico ico--stamp" aria-hidden="true"></i>
+      <span class="fab__label">스탬프투어</span>
+  </a>
+</div>
+
+<script src="../common/schedule-data.js?v=261226ab"></script>
+<script src="../common/theme-data.js?v=261226ab"></script>
+<script src="../common/taxonomy-data.js?v=261226ab"></script>
+<script src="../common/content-data.js?v=261226ab"></script>
+<script src="../common/weekly-data.js?v=261226ab"></script>
+<script src="../common/media-data.js?v=261226ab"></script>
+<script src="../home/home.js?v=261226ab"></script>
+<script src="../common/timed-show.js?v=261226ab"></script>
+<script src="../common/analytics.js?v=261226ab"></script>
+<script>
+
+(function () {
+  "use strict";
+  window.renderMediaFeed("liveFeedRail", { emptyId: "liveFeedEmpty" });
+
+  var clipEmpty = document.getElementById("clipEmpty");
+  var clipHero = document.getElementById("clipHero");
+  var clipHeroInstance = null;
+
+  function clipSlideHTML(item) {
+    return (
+
+      '<a class="nav-hero__slide" href="' + item.url + '" target="_blank" rel="noopener" aria-label="' + item.title + ', ' + item.channelLabel + ', 새 창에서 열림">' +
+        '<img src="' + item.thumbnail + '" alt="">' +
+        '<span class="card__play" aria-hidden="true"><i class="ico ico--play" aria-hidden="true"></i></span>' +
+        '<div class="nav-hero__body">' +
+          '<p class="nav-hero__title">' + item.title + '</p>' +
+          '<p class="nav-hero__meta">' + item.channelLabel + ' · 렛츠런파크 공식 채널</p>' +
+        '</div>' +
+      '</a>'
+    );
+  }
+  function applyClipFilter(cat) {
+    if (clipHeroInstance) { clipHeroInstance.destroy(); clipHeroInstance = null; }
+    var items = (window.MEDIA_DATA || []).filter(function (m) {
+      return m.isRecommended && m.published && (cat === "all" || m.clipCategory === cat);
+    }).sort(function (a, b) { return (a.recommendOrder || 0) - (b.recommendOrder || 0); }).slice(0, 3);
+    var track = document.getElementById("clipHeroTrack");
+    track.innerHTML = items.map(clipSlideHTML).join("");
+    clipHero.hidden = !items.length;
+    if (clipEmpty) clipEmpty.hidden = !!items.length;
+    if (items.length && window.setupNavHero) {
+      clipHeroInstance = window.setupNavHero({ trackId: "clipHeroTrack", pauseId: "clipHeroPause", idxId: "clipHeroIndex", totId: "clipHeroTotal", arrowPrevId: "clipHeroPrev", arrowNextId: "clipHeroNext" });
+    }
+  }
+  applyClipFilter("all");
+  Array.prototype.forEach.call(document.querySelectorAll("#clipChips [data-clip-cat]"), function (chip) {
+    chip.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("#clipChips [data-clip-cat]"), function (c) {
+        var on = c === chip;
+        c.classList.toggle("is-selected", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      applyClipFilter(chip.getAttribute("data-clip-cat"));
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#feedChannelChips [data-channel]"), function (chip) {
+    chip.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("#feedChannelChips [data-channel]"), function (c) {
+        var on = c === chip;
+        c.classList.toggle("is-selected", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      window.renderMediaFeed("liveFeedRail", { emptyId: "liveFeedEmpty", channel: chip.getAttribute("data-channel") });
+    });
+  });
+})();
+</script>
+</body>
+</html>
