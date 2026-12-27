@@ -1161,7 +1161,11 @@
       if (pic && pic.close) pic.close();
       have.url = made.url; have.glow = made.glow;
       if (!made.url) { finish(); return; }
-      var small = new Image(); small.onload = small.onerror = finish; small.src = made.url;
+
+      if (st.bakeBlocked) { have.url = null; finish(); return; }
+      var small = new Image(); small.onload = finish;
+      small.onerror = function () { st.bakeBlocked = true; have.url = null; finish(); };
+      small.src = made.url;
     }
 
     function fromElement() {
