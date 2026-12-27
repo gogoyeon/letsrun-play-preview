@@ -1,6 +1,6 @@
 
 (function () {
-  if (!/\/home\//.test(location.pathname) && document.readyState === "loading") {
+  if ((!/\/home\//.test(location.pathname) || (window.matchMedia && window.matchMedia("(min-width:998px)").matches)) && document.readyState === "loading") {
     var root = document.documentElement, shown = false;
     var show = function () { if (shown) return; shown = true; root.classList.remove("is-booting"); };
     root.classList.add("is-booting");
