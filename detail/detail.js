@@ -728,6 +728,81 @@ function refitInfoCard() { if (window.detailFitInfoSpan) window.detailFitInfoSpa
 
 (function () {
   "use strict";
+  var bar = document.querySelector(".detail-hero__cta");
+  if (!bar) return;
+  var CTA_SHORT = 6;
+  var busy = false;
+  function label(b) { return (b.textContent || "").replace(/\s+/g, " ").trim(); }
+  function auxOf() {
+    return Array.prototype.filter.call(bar.children, function (b) {
+      return b.classList.contains("btn") && !b.hidden && !b.classList.contains("btn--accent") && !b.classList.contains("btn-like") &&
+        !b.hasAttribute("data-share-open") && !b.hasAttribute("data-calendar-link") && !b.hasAttribute("data-more-jump");
+    });
+  }
+  function listOf() {
+    var sec = document.getElementById("related-links");
+    if (!sec) {
+      sec = document.createElement("section");
+      sec.className = "detail-section"; sec.id = "related-links";
+      sec.innerHTML = '<header class="section__head section__head--sub"><div class="section__head__top"><h2>관련 링크</h2></div></header><ul class="detail-list"></ul>';
+      var secs = document.querySelectorAll("main .detail-section");
+      var after = secs.length ? secs[secs.length - 1] : document.querySelector(".detail-hero");
+      if (!after || !after.parentNode) return null;
+      after.parentNode.insertBefore(sec, after.nextSibling);
+    }
+    return sec.querySelector(".detail-list");
+  }
+  function fold(aux) {
+    var list = listOf();
+    if (!list) return;
+    var more = bar.querySelector("[data-more-jump]");
+    if (!more) {
+      more = document.createElement("a");
+      more.className = "btn btn--pill btn--outline btn--lg"; more.href = "#related-links"; more.setAttribute("data-more-jump", "");
+      more.addEventListener("click", function (e) {
+        var target = document.getElementById("related-links");
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      bar.insertBefore(more, aux[0]);
+    }
+    aux.forEach(function (b) {
+      var li = document.createElement("li"), h = document.createElement("h4");
+      h.textContent = label(b);
+      if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", h.textContent);
+      b.className = "btn btn--outline";
+      b.innerHTML = '<i class="ico ico--arrow-up-right ico-svg" aria-hidden="true"></i>바로가기';
+      li.appendChild(h); li.appendChild(b); list.appendChild(li);
+    });
+    more.textContent = "관련 링크 " + list.children.length;
+  }
+  function fit() {
+    bar.classList.remove("is-tight");
+    if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add("is-tight");
+  }
+  function layout() {
+    if (busy) return;
+    busy = true;
+    var aux = auxOf();
+    var folded = !!bar.querySelector("[data-more-jump]");
+    var isLong = aux.some(function (b) { return label(b).length > CTA_SHORT; });
+    if (aux.length && (folded || (aux.length >= 2 && (isLong || aux.length > 2)))) { fold(aux); aux = auxOf(); }
+    var main = bar.querySelector(".btn--accent:not([hidden])");
+    var more = bar.querySelector("[data-more-jump]");
+    bar.setAttribute("data-slots", String(aux.length + (more ? 1 : 0) + (main ? 1 : 0)));
+    bar.classList.toggle("is-even", !!main && !more && aux.length === 1 && label(aux[0]).length > CTA_SHORT);
+    fit();
+    busy = false;
+  }
+  layout();
+  window.addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(fit);
+  if (typeof MutationObserver === "function") new MutationObserver(layout).observe(bar, { childList: true });
+})();
+
+(function () {
+  "use strict";
   if (!document.body.classList.contains("detail-page")) return;
   var inner = document.querySelector(".gnb__inner");
   if (!inner) return;
