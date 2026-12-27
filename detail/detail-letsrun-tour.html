@@ -16,12 +16,12 @@
 <meta property="og:url" content="https://www.kra.co.kr/letsrunPlay/detail/detail-letsrun-tour.html">
 <meta property="og:image" content="https://www.kra.co.kr/letsrunPlay/assets/img/content/letsrun-tour/letsrun-tour-cover.jpg">
 
-<link rel="stylesheet" href="../tokens.css?v=261227b">
-<link rel="stylesheet" href="../common/icons.css?v=261227b">
-<script src="../common/icons-local.js?v=261227b"></script>
-<link rel="stylesheet" href="../home/home.css?v=261227b">
-<link rel="stylesheet" href="../common/calendar.css?v=261227b">
-<link rel="stylesheet" href="detail.css?v=261227b">
+<link rel="stylesheet" href="../tokens.css?v=261227d">
+<link rel="stylesheet" href="../common/icons.css?v=261227d">
+<script src="../common/icons-local.js?v=261227d"></script>
+<link rel="stylesheet" href="../home/home.css?v=261227d">
+<link rel="stylesheet" href="../common/calendar.css?v=261227d">
+<link rel="stylesheet" href="detail.css?v=261227d">
 </head>
 <body data-auth="guest" class="detail-page detail-page--experience">
 
@@ -67,6 +67,16 @@
   <span class="notice__badge">안내</span>
   <a class="notice__text notice__link" href="../detail/detail-customer-thanks.html">고객감사제 기간(12.18.~27.) 한국마사회 렛츠런파크 <b>무료입장</b></a>
   <button class="notice__close" aria-label="공지 닫기"><i class="ico ico--close ico-svg" aria-hidden="true"></i></button>
+  <script data-notice-boot>
+  (function(){var n=document.currentScript.parentNode,d=document.documentElement;if(!n||!n.hasAttribute("data-notice-site"))return;
+  var id=n.getAttribute("data-notice-id")||"default",ver=n.getAttribute("data-notice-version")||"1",s=n.getAttribute("data-notice-start"),e=n.getAttribute("data-notice-end"),
+  t=new Date(Date.now()+324e5).toISOString().slice(0,10),off=false,pre=false,q=location.search;
+  try{off=localStorage.getItem("noticeDismissed:"+id+":"+ver)==="1"}catch(x){}
+  try{pre=/[?&]notice-preview=1/.test(q)||(!/[?&]notice-preview=0/.test(q)&&sessionStorage.getItem("lp.noticePreview")==="1")}catch(x){pre=/[?&]notice-preview=1/.test(q)}
+  if(!pre&&((s&&t<s)||(e&&t>e)||off))return;
+  n.hidden=false;n.classList.add("is-on");
+  if(d.getAttribute("data-hero-bg")==="photo")d.classList.remove("is-header-dark")})();
+  </script>
 </div>
 
 <main>
@@ -297,15 +307,15 @@
   </div>
 </div>
 
-<script src="../common/schedule-data.js?v=261227b"></script>
-<script src="../common/theme-data.js?v=261227b"></script>
-<script src="../common/taxonomy-data.js?v=261227b"></script>
-<script src="../common/content-data.js?v=261227b"></script>
-<script src="../home/home.js?v=261227b"></script>
-<script src="../common/weekly-data.js?v=261227b"></script>
-<script src="../common/today-module.js?v=261227b"></script>
-<script src="../common/timed-show.js?v=261227b"></script>
-<script src="../common/analytics.js?v=261227b"></script>
-<script src="detail.js?v=261227b"></script>
+<script src="../common/schedule-data.js?v=261227d"></script>
+<script src="../common/theme-data.js?v=261227d"></script>
+<script src="../common/taxonomy-data.js?v=261227d"></script>
+<script src="../common/content-data.js?v=261227d"></script>
+<script src="../home/home.js?v=261227d"></script>
+<script src="../common/weekly-data.js?v=261227d"></script>
+<script src="../common/today-module.js?v=261227d"></script>
+<script src="../common/timed-show.js?v=261227d"></script>
+<script src="../common/analytics.js?v=261227d"></script>
+<script src="detail.js?v=261227d"></script>
 </body>
 </html>
