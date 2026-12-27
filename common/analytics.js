@@ -72,7 +72,12 @@
     if ((el = t.closest(".today-board .soon-list__link"))) { track("today_click", { ui_action: "item", content_id: el.getAttribute("data-content-id") || "" }); return; }
     if ((el = t.closest(".today__btn, .promo-band--visit"))) { track("today_click", { ui_action: el.classList.contains("today__btn--primary") ? "schedule" : "visit" }); return; }
 
-    if ((el = t.closest("#wsonCalAll, #wsonCalReset"))) { track("playnow_date_click", { ui_action: "all" }); return; }
+    if ((el = t.closest("#wsonCalAll"))) { track("playnow_date_click", { ui_action: "all" }); return; }
+    if ((el = t.closest("#wsonDayAll"))) { track("playnow_date_click", { ui_action: "all_list" }); return; }
+    if ((el = t.closest(".wson-more"))) {
+      if (el.textContent.indexOf("더 보기") > -1) track("nav_click", { nav_area: "list_more", nav_label: "PLAY NOW 더 보기", nav_target: window.location.pathname.split("/").slice(-2).join("/").slice(0, 80) });
+      return;
+    }
     if ((el = t.closest("#wsonCalToday"))) { track("playnow_date_click", { ui_action: "today" }); return; }
     if ((el = t.closest("#wsonCalFold"))) { track("playnow_date_click", { ui_action: el.getAttribute("aria-expanded") === "true" ? "cal_close" : "cal_open" }); return; }
     if ((el = t.closest(".wson-strip__day"))) { track("playnow_date_click", { ui_action: "day" }); return; }

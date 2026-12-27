@@ -96,7 +96,7 @@
       '</div>' +
       '<div class="today-board__body">' +
         '<ol class="soon-list"></ol>' +
-        '<a class="today__btn today__btn--primary today-board__all" href="../hub/play-now.html">PLAY NOW 전체 일정 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>' +
+        '<a class="today__btn today__btn--primary today-board__all" href="../hub/play-now.html?view=all">PLAY NOW 전체 일정 보기<i class="ico ico--chevron-right" aria-hidden="true"></i></a>' +
       '</div>';
     if (qr) el.classList.add("today-board--qr");
 
@@ -243,7 +243,7 @@
         sec.innerHTML = headHTML +
           '<div class="rail rail--quad"><div class="rail__track">' +
           '<div class="today-board detail-today__tile"><div class="today-board__head">' + flapDateHTML(day, dayStateHTML(day.getDay())) + '</div>' +
-          '<a class="today__btn today__btn--primary detail-today__go" href="../hub/play-now.html">전체 일정 보기' + moreIcon + '</a></div>' +
+          '<a class="today__btn today__btn--primary detail-today__go" href="../hub/play-now.html?view=all">전체 일정 보기' + moreIcon + '</a></div>' +
           rows.map(function (it) {
             var e = entryOf(it.id);
             return window.cardHTML({
@@ -268,7 +268,7 @@
         sec.innerHTML = headHTML +
           '<div class="today-board detail-today__board is-in"><div class="today-board__head">' + flapDateHTML(day, dayStateHTML(day.getDay())) + '</div>' +
           '<div class="today-board__body"><ol class="soon-list" id="detailSoonList"></ol>' +
-          '<a class="today__btn today__btn--primary today-board__all" href="../hub/play-now.html">전체 일정 보기' + moreIcon + '</a></div></div>';
+          '<a class="today__btn today__btn--primary today-board__all" href="../hub/play-now.html?view=all">전체 일정 보기' + moreIcon + '</a></div></div>';
         soon(document.getElementById("detailSoonList"), 5);
         if (selfId) { var selfRow = sec.querySelector('[data-content-id="' + selfId + '"]'); if (selfRow) selfRow.parentNode.remove(); }
         var items = sec.querySelectorAll(".soon-list__item");

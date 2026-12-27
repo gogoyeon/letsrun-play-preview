@@ -10,14 +10,14 @@
 
 <link rel="preload" href="../assets/fonts/A2Z-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="../tokens.css?v=261227n">
-<link rel="stylesheet" href="../common/icons.css?v=261227n">
-<script src="../common/icons-local.js?v=261227n"></script>
-<link rel="stylesheet" href="../home/home.css?v=261227n">
-<link rel="stylesheet" href="../common/calendar.css?v=261227n">
-<link rel="stylesheet" href="hub.css?v=261227n">
-<link rel="stylesheet" href="../detail/detail.css?v=261227n">
-<link rel="stylesheet" href="play-now.css?v=261227n">
+<link rel="stylesheet" href="../tokens.css?v=261227v">
+<link rel="stylesheet" href="../common/icons.css?v=261227v">
+<script src="../common/icons-local.js?v=261227v"></script>
+<link rel="stylesheet" href="../home/home.css?v=261227v">
+<link rel="stylesheet" href="../common/calendar.css?v=261227v">
+<link rel="stylesheet" href="hub.css?v=261227v">
+<link rel="stylesheet" href="../detail/detail.css?v=261227v">
+<link rel="stylesheet" href="play-now.css?v=261227v">
 </head>
 <body data-auth="guest">
 
@@ -81,10 +81,9 @@
   <header class="section__head">
 
    <div class="section__head__top wson-head">
-    <h1 class="sr-only-desk">전체 일정</h1>
+    <h1 class="sr-only-desk">PLAY NOW</h1>
 
     <div class="filter-line filter-line--lead wson-filterbar">
-     <span class="filter-line__label">지역</span>
      <div class="filter-line__opts" id="wsonRegionChips" role="group" aria-label="공원 선택"></div>
     </div>
    </div>
@@ -108,6 +107,13 @@
         <h2 class="wson-group__title" id="wsonDayTitle"></h2>
         <div class="wson-list" id="wsonDayList"></div>
       </div>
+
+      <div class="wson-group" id="wsonDayPlaces" hidden>
+        <h2 class="wson-group__title" id="wsonDayPlacesTitle"></h2>
+        <div class="wson-list" id="wsonDayPlacesList"></div>
+      </div>
+
+      <button type="button" class="btn btn--outline wson-day-all" id="wsonDayAll" hidden>전체 일정 보기</button>
       <p class="rail__empty empty-note" id="wsonEmpty" hidden><img class="empty-note__malma" src="../assets/img/malma/malma-smile.png" alt="" width="641" height="700"><strong class="empty-note__title">고른 조건의 일정은 아직 준비 중이에요</strong><span class="empty-note__desc">더 재미있는 일정으로 곧 찾아올게요</span></p>
 
       <div id="weekly">
@@ -124,8 +130,6 @@
 
     <aside class="wson-cal" aria-label="월별 캘린더">
       <div class="wson-cal__box">
-
-        <button type="button" class="btn btn--outline wson-cal__reset" id="wsonCalReset" hidden>전체 일정 다시 보기</button>
         <div class="cal-nav">
           <div class="cal-nav__group">
             <button type="button" class="cal-nav__btn" id="wsonCalPrev" aria-label="이전 달">‹</button>
@@ -133,14 +137,15 @@
             <button type="button" class="cal-nav__btn" id="wsonCalNext" aria-label="다음 달">›</button>
           </div>
           <div class="cal-nav__side">
-            <button type="button" class="chip cal-nav__today" id="wsonCalToday" aria-label="오늘 일정 보기">오늘</button>
+
+            <button type="button" class="wson-today" id="wsonCalToday" aria-label="오늘 일정 보기" hidden>오늘</button>
+            <button type="button" class="wson-all" id="wsonCalAll" aria-pressed="true">전체 일정</button>
           </div>
         </div>
         <div class="cal-weekdays"><span>월<span class="cal-wd-tail">요일</span></span><span>화<span class="cal-wd-tail">요일</span></span><span>수<span class="cal-wd-tail">요일</span></span><span>목<span class="cal-wd-tail">요일</span></span><span>금<span class="cal-wd-tail">요일</span></span><span>토<span class="cal-wd-tail">요일</span></span><span>일<span class="cal-wd-tail">요일</span></span></div>
         <div class="cal-grid" id="wsonCalGrid" role="grid" aria-label="월별 날짜"></div>
 
         <div class="wson-striprow" role="group" aria-label="날짜로 보기">
-          <button type="button" class="wson-strip__day wson-strip__all" id="wsonCalAll" aria-pressed="true"><span class="wson-strip__dow" aria-hidden="true"></span><span class="wson-strip__num">전체</span></button>
           <div class="wson-strip" id="wsonCalStrip"></div>
         </div>
         <p class="wson-cal__hint">날짜를 누르면 그날 일정만 보여줍니다.</p>
@@ -228,14 +233,14 @@
   </a>
 </div>
 
-<script src="../common/schedule-data.js?v=261227n"></script>
-<script src="../common/theme-data.js?v=261227n"></script>
-<script src="../common/taxonomy-data.js?v=261227n"></script>
-<script src="../common/content-data.js?v=261227n"></script>
-<script src="../common/weekly-data.js?v=261227n"></script>
-<script src="../home/home.js?v=261227n"></script>
-<script src="../common/timed-show.js?v=261227n"></script>
-<script src="../common/analytics.js?v=261227n"></script>
+<script src="../common/schedule-data.js?v=261227v"></script>
+<script src="../common/theme-data.js?v=261227v"></script>
+<script src="../common/taxonomy-data.js?v=261227v"></script>
+<script src="../common/content-data.js?v=261227v"></script>
+<script src="../common/weekly-data.js?v=261227v"></script>
+<script src="../home/home.js?v=261227v"></script>
+<script src="../common/timed-show.js?v=261227v"></script>
+<script src="../common/analytics.js?v=261227v"></script>
 <script>
 
 (function () {
@@ -251,9 +256,12 @@
   var upList = document.getElementById("wsonUpcomingList");
   var dayGroup = document.getElementById("wsonDayGroup");
   var dayList = document.getElementById("wsonDayList");
+  var placeGroup = document.getElementById("wsonDayPlaces");
+  var placeTitle = document.getElementById("wsonDayPlacesTitle");
+  var placeList = document.getElementById("wsonDayPlacesList");
+  var allListBtn = document.getElementById("wsonDayAll");
   var dayTitle = document.getElementById("wsonDayTitle");
   var empty = document.getElementById("wsonEmpty");
-  var resetBtn = document.getElementById("wsonCalReset");
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function localDateStr(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
@@ -299,7 +307,6 @@
       : (typeof window.scheduleDdayStatus === "function") ? window.scheduleDdayStatus(item) : item.status;
 
     var statusBadge = (inWeekGroup === true && window.statusLabelOf && window.statusLabelOf(computedStatus) === "이번주") ? "" : window.statusBadgeHTML(computedStatus);
-    var catTag = '<span class="tag tag--cat ' + window.categoryBadgeClass(item.category) + '">' + item.category + '</span>';
     var entry = (window.CONTENT_DATA || []).filter(function (c) { return c.contentId === item.id; })[0];
     var thumb = window.contentThumb ? window.contentThumb(item.id) : { src: entry ? entry.image : "", poster: false };
     var cover = thumb.src;
@@ -312,21 +319,19 @@
     return withReserve(
       '<a class="wson-item" href="' + item.url + '"' + (/^https?:\/\//i.test(item.url) ? ' target="_blank" rel="noopener"' : '') + ' data-id="' + item.id + '" aria-label="' + item.title + ', ' + dateLabelFull + ', 렛츠런파크 ' + item.region + '">' +
         '<div class="wson-item__body">' +
-          '<p class="wson-item__date">' + (window.metaIconHTML ? window.metaIconHTML("date") : "") + dateLabel + '</p>' +
+          '<p class="wson-item__cat">' + item.region + ' · ' + item.category + '</p>' +
           '<h3 class="wson-item__title">' + item.title + '</h3>' +
           desc +
+          '<p class="wson-item__date">' + dateLabel + '</p>' +
           '<div class="wson-item__foot">' + statusBadge + '</div>' +
         '</div>' +
-        '<div class="wson-item__media' + (thumb.poster ? " is-poster" : "") + '"' + mediaStyle + '>' +
-          '<span class="card__media-badges"><span class="card-region-badge">' + item.region + '</span>' + catTag + '</span>' +
-        '</div>' +
+        '<div class="wson-item__media' + (thumb.poster ? " is-poster" : "") + '"' + mediaStyle + '></div>' +
       '</a>',
       item.id, item.title, item.reservationUrl || (entry && entry.reservationUrl) || "");
   }
 
   function expItemHTML(w, today) {
     var e = w.entry;
-    var catTag = '<span class="tag tag--cat ' + window.categoryBadgeClass(e.category) + '">' + e.category + '</span>';
     var todayBadge = (today && window.weeklyOperatesOn(w, today) && !(window.contentOffStatus && window.contentOffStatus(e, today)))
       ? '<span class="badge badge--on" title="등록된 운영요일 기준">오늘 운영</span>' : "";
     var mediaStyle = e.image ? ' style="--img:url(' + e.image + ')"' : "";
@@ -335,14 +340,13 @@
     return withReserve(
       '<a class="wson-item wson-item--exp" href="' + e.detailUrl + '" data-id="' + e.contentId + '" aria-label="' + e.title + (hours ? ', ' + hours : '') + ', 렛츠런파크 ' + e.region + '">' +
         '<div class="wson-item__body">' +
-          '<p class="wson-item__date">' + (hours && window.metaIconHTML ? window.metaIconHTML("date") : "") + hours + '</p>' +
+          '<p class="wson-item__cat">' + e.region + ' · ' + e.category + '</p>' +
           '<h3 class="wson-item__title">' + e.title + '</h3>' +
           desc +
+          (hours ? '<p class="wson-item__date">' + hours + '</p>' : "") +
           '<div class="wson-item__foot">' + todayBadge + '</div>' +
         '</div>' +
-        '<div class="wson-item__media"' + mediaStyle + '>' +
-          '<span class="card__media-badges"><span class="card-region-badge">' + e.region + '</span>' + catTag + '</span>' +
-        '</div>' +
+        '<div class="wson-item__media"' + mediaStyle + '></div>' +
       '</a>',
       e.contentId, e.title, e.reservationUrl || "", window.regionIdOf ? window.regionIdOf(e.region) : "");
   }
@@ -374,6 +378,7 @@
   }
 
   function setWeeklyDateMode(on) {
+    window.__wsonDateOn = on;
     if (typeof window.__setWeeklyDateMode === "function") window.__setWeeklyDateMode(on);
   }
 
@@ -398,7 +403,10 @@
       return !!c && !(window.scheduleIsClosure && window.scheduleIsClosure(i)) && !!(window.contentOffStatus && window.contentOffStatus(c, dateStr));
     }
     var items = regionFiltered().filter(function (i) { return window.scheduleCoversDate(i, dateStr) && !(progIds[i.id] && (dateStr >= today0s || !i.endDate)) && !restsOn(i); }).sort(byDateAsc);
-    return { items: items, progs: progs, today: today0s };
+
+    var closures = items.filter(function (i) { return window.scheduleIsClosure && window.scheduleIsClosure(i); });
+    items = items.filter(function (i) { return closures.indexOf(i) < 0; }).reverse();
+    return { items: items, progs: progs, closures: closures, today: today0s };
   }
 
   function renderList() {
@@ -406,15 +414,23 @@
 
     if (state.date) {
 
-      var de = dayEntries(state.date), today0s = de.today, progs = de.progs, items = de.items;
+      var de = dayEntries(state.date), today0s = de.today, progs = de.progs, items = de.items, closures = de.closures;
       var d = new Date(state.date + "T00:00:00");
-      var dayN = items.length + progs.length;
-      dayTitle.textContent = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일 일정";
+      var dayN = items.length + progs.length + closures.length;
+      var dateName = (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + DOW[d.getDay()] + "요일";
 
       var badgeDay = state.date === today0s ? today0s : "";
-      dayList.innerHTML = items.map(itemHTML).join("") + progs.map(function (w) { return expItemHTML(w, badgeDay); }).join("");
-      dayGroup.hidden = dayN === 0;
+
+      var eventN = items.length + closures.length;
+      dayTitle.textContent = dateName + " 일정";
+      dayList.innerHTML = items.concat(closures).map(itemHTML).join("");
+      dayGroup.hidden = eventN === 0;
       foldList(dayList, "건");
+      placeTitle.textContent = eventN ? (badgeDay ? "오늘 여는 곳" : "이날 여는 곳") : dateName + " 여는 곳";
+      placeList.innerHTML = progs.map(function (w) { return expItemHTML(w, badgeDay); }).join("");
+      placeGroup.hidden = progs.length === 0;
+      foldList(placeList, "곳");
+      allListBtn.hidden = false;
       nowGroup.hidden = true;
       upGroup.hidden = true;
       setWeeklyDateMode(true);
@@ -425,6 +441,9 @@
 
     dayGroup.hidden = true;
     dayList.innerHTML = "";
+    placeGroup.hidden = true;
+    placeList.innerHTML = "";
+    allListBtn.hidden = true;
     setWeeklyDateMode(false);
 
     var today = window.scheduleToday();
@@ -492,11 +511,28 @@
       c.setAttribute("aria-pressed", c.getAttribute("data-date") === state.date ? "true" : "false");
     });
     allBtn.setAttribute("aria-pressed", state.date ? "false" : "true");
-    resetBtn.hidden = !state.date;
+    Array.prototype.forEach.call(calStrip.children, function (c) {
+      if (!c.classList.contains("is-today")) return;
+      var picked = c.getAttribute("data-date") === state.date;
+      c.querySelector(".wson-strip__dow").textContent = picked ? c.getAttribute("data-dow") : "오늘";
+    });
+    paintTodayBtn();
     setStripTab(calStrip.querySelector('[aria-pressed="true"]') || calStrip.firstElementChild);
+  }
+
+  function paintTodayBtn() {
+    var t = localDateStr(today0), todayBtn = document.getElementById("wsonCalToday");
+    var cell = calStrip.querySelector('[data-date="' + t + '"]');
+    var seen = calState.year === today0.getFullYear() && calState.month === today0.getMonth();
+    if (stripMode() && cell && calStrip.clientWidth) {
+      var x = cell.offsetLeft - calStrip.firstElementChild.offsetLeft - calStrip.scrollLeft;
+      seen = x > -cell.offsetWidth / 2 && x < calStrip.clientWidth - cell.offsetWidth / 2;
+    }
+    todayBtn.hidden = state.date === t && seen;
   }
   function pickDate(ds) {
     state.date = (ds && state.date !== ds) ? ds : null;
+    rememberDate();
     renderStrip();
     paintSelection();
     renderList();
@@ -519,7 +555,7 @@
     for (var day = 1; day <= daysInMonth; day++) {
       var dateStr = y + "-" + pad2(m + 1) + "-" + pad2(day);
       var isToday = dateStr === todayStr;
-      html += '<button type="button" class="cal-day' + (isToday ? " is-today" : "") + '"' +
+      html += '<button type="button" class="cal-day' + (isToday ? " is-today" : "") + (dateStr < todayStr ? " is-past" : "") + '"' +
         ' data-date="' + dateStr + '" role="gridcell" aria-selected="false">' +
         day + (dotOn(base, dateStr) ? '<span class="cal-day__dot" aria-hidden="true"></span>' : "") +
         '</button>';
@@ -545,7 +581,19 @@
   });
 
   allBtn.addEventListener("click", function () { pickDate(null); calStrip.scrollLeft = 0; syncStripLabel(); });
-  resetBtn.addEventListener("click", function () { pickDate(null); });
+  allListBtn.addEventListener("click", function () { pickDate(null); window.scrollTo(0, 0); });
+
+  var DATE_KEY = "lp.wsonDate";
+  function rememberDate() { try { sessionStorage.setItem(DATE_KEY, state.date || "all"); } catch (e) {} }
+  function initialDate() {
+    var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (nav && (nav.type === "back_forward" || nav.type === "reload")) {
+      try { var saved = sessionStorage.getItem(DATE_KEY); if (saved) return saved === "all" ? null : saved; } catch (e) {}
+    }
+    if (/[?&]view=all(&|$)/.test(location.search) || location.hash === "#weekly") return null;
+    var t = localDateStr(today0), de = dayEntries(t);
+    return de.items.length + de.progs.length ? t : null;
+  }
 
   var STRIP_DAYS = 42;
   var stripKey = "";
@@ -564,7 +612,7 @@
     var html = "";
     for (var d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       var ds = localDateStr(d);
-      html += '<button type="button" class="wson-strip__day' + (ds === todayStr ? " is-today" : "") + (ds < todayStr ? " is-past" : "") + (isWkend(d) ? " is-wkend" : "") + '" data-date="' + ds + '" aria-pressed="false" tabindex="-1"' +
+      html += '<button type="button" class="wson-strip__day' + (ds === todayStr ? " is-today" : "") + (ds < todayStr ? " is-past" : "") + (isWkend(d) ? " is-wkend" : "") + '" data-dow="' + WD[d.getDay()] + '" data-date="' + ds + '" aria-pressed="false" tabindex="-1"' +
         ' aria-label="' + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + '요일' + (ds === todayStr ? ", 오늘" : "") + '">' +
         '<span class="wson-strip__dow" aria-hidden="true">' + WD[d.getDay()] + '</span>' +
         '<span class="wson-strip__num" aria-hidden="true">' + d.getDate() + '</span>' +
@@ -617,6 +665,7 @@
       return false;
     });
     if (!first) return;
+    paintTodayBtn();
 
     var fi = Array.prototype.indexOf.call(calStrip.children, first);
     first = calStrip.children[fi - fi % 7 + 3] || first;
@@ -648,6 +697,7 @@
     if (calBox.classList.contains("is-unfolded")) setFold(false);
     calStrip.scrollLeft = 0;
     syncStripLabel();
+    paintTodayBtn();
   });
 
   function setFold(open) {
@@ -681,8 +731,12 @@
       } });
   }
 
+  state.date = initialDate();
+  if (state.date) { calState.year = +state.date.slice(0, 4); calState.month = +state.date.slice(5, 7) - 1; }
+  rememberDate();
   renderCalendar();
   renderList();
+  if (state.date && state.date !== localDateStr(today0) && mqMob.matches) scrollStripTo(state.date);
 })();
 
 (function () {
@@ -814,7 +868,7 @@
       });
     });
 
-    var wf = { region: "all", dateMode: false };
+    var wf = { region: "all", dateMode: !!window.__wsonDateOn };
     function applyWeeklyFilters() {
       var shown = 0, firstIdx = -1;
       groups.forEach(function (g, i) {

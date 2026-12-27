@@ -304,7 +304,7 @@
 
       l.className = topic.tab ? "filter-line filter-line--sub" : "filter-line";
       l.setAttribute("data-axis", axis);
-      l.innerHTML = '<span class="filter-line__label">' + label + '</span><div class="filter-line__opts" role="group" aria-label="' + label + ' 선택"></div>';
+      l.innerHTML = '<div class="filter-line__opts" role="group" aria-label="' + label + ' 선택"></div>';
       wrap.appendChild(l);
       return l.lastElementChild;
     }

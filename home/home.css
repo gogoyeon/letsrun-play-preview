@@ -350,7 +350,7 @@ main > .section:first-child{padding-top:32px}
 .card__media-badges{position:absolute;top:8px;left:8px;z-index:1;display:flex;align-items:center;gap:4px;pointer-events:none}
 .card__media-badges .card-region-badge{position:static}
 
-.card__media .card-region-badge,.card__media .tag,.wson-item__media .card-region-badge,.wson-item__media .tag{font-weight:500}
+.card__media .card-region-badge,.card__media .tag{font-weight:500}
 .card__media-badges .tag--type,.card__media-badges .tag--cat{height:auto;font-size:var(--fs-caption);font-weight:500;line-height:1;padding:5px 9px;margin:0;white-space:nowrap}
 
 .day-pills{display:inline-flex;gap:6px}
@@ -516,23 +516,21 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
 .filter-rows{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;min-width:0}
 .filter-rows > .chips{margin-bottom:0}
 
-.filter-line{position:relative;display:flex;align-items:stretch;gap:2px;min-width:0;height:45px;padding-bottom:1px}
+.filter-line{--opt-pad:10px;position:relative;display:flex;align-items:stretch;gap:2px;min-width:0;height:45px;padding-bottom:1px}
 .filter-line::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;border-image:conic-gradient(var(--line) 0 0) fill 0//0 100vmax;pointer-events:none}
 
-.filter-line__label{flex:none;display:flex;align-items:center;gap:12px;font-size:var(--fs-caption);font-weight:500;color:var(--grey);cursor:default}
-.filter-line__label::after{content:"";width:1px;height:12px;background:var(--line)}
-.filter-line__opts{display:flex;align-items:stretch;gap:0;min-width:0;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
+.filter-line__opts{display:flex;align-items:stretch;gap:0;min-width:0;overflow-x:auto;scrollbar-width:none;touch-action:pan-x;margin-left:calc(var(--opt-pad) * -1)}
 .filter-line__opts::-webkit-scrollbar{display:none}
 
-.filter-line__opt{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;padding:0 10px;font-size:var(--fs-body);font-weight:400;color:var(--grey);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.filter-line__opt{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 var(--opt-pad);font-size:var(--fs-body);font-weight:400;color:var(--grey);white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .filter-line__opt:hover{color:var(--ink)}
 
 .filter-line--sub{--opt-pad:8px}
 .filter-line--sub::after{display:none}
-.filter-line--sub .filter-line__label{display:none}
-.filter-line--sub .filter-line__opts{flex:1;margin-left:calc(var(--opt-pad) * -1)}
-.filter-line--sub .filter-line__opt{min-width:0;padding-inline:var(--opt-pad)}
+.filter-line--sub .filter-line__opts{flex:1}
 .filter-line--sub .filter-line__opt.is-selected{background:none}
+.filter-line--sub .filter-line__opt{position:relative;isolation:isolate;font-weight:500}
+.filter-line--sub .filter-line__opt.is-selected:not([data-open-chip])::before{content:"";position:absolute;z-index:-1;inset:50% 0 auto;height:32px;margin-top:-16px;border-radius:var(--r-full);background:var(--yellow-500)}
 
 .filter-line__divider:has(+ [data-open-chip]){display:none}
 .filter-line__opt[data-open-chip]{position:relative;display:inline-flex;align-items:center;gap:5px;align-self:center;height:28px;margin-left:auto;padding:0 11px 0 9px;border:1px solid var(--line);border-radius:var(--r-full);font-size:var(--fs-label);font-weight:500}
@@ -552,8 +550,8 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
 
 @media (min-width:998px){
   .filter-line{height:57px}
-  .filter-line__label{font-size:var(--fs-label)}
-  .filter-line__opt{font-size:var(--fs-body-lg);padding-inline:14px}
+  .filter-line{--opt-pad:14px}
+  .filter-line__opt{font-size:var(--fs-body-lg)}
   .filter-line__opt.is-selected{background-size:calc(100% - 28px) 3px}
   .filter-line--sub{--opt-pad:12px}
   .filter-line__opt[data-open-chip]{height:32px;padding:0 13px 0 11px;font-size:var(--fs-body-sm)}
@@ -561,9 +559,8 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
   .subnav__tail .chip__caret{width:16px;height:16px}
 
   .filter-line--lead{height:61px}
-  .filter-line--lead .filter-line__label{display:none}
-  .filter-line--lead .filter-line__opts{margin-left:-16px}
-  .filter-line--lead .filter-line__opt{font-size:var(--fs-subgroup-title);font-weight:500;letter-spacing:-.02em;padding-inline:16px}
+  .filter-line--lead{--opt-pad:16px}
+  .filter-line--lead .filter-line__opt{font-size:var(--fs-subgroup-title);font-weight:500;letter-spacing:-.02em}
   .filter-line--lead .filter-line__opt.is-selected{font-weight:700;background-size:calc(100% - 32px) 3px}
 }
 @media (max-width:997px){
