@@ -27,6 +27,7 @@
 .coll__filters{margin-bottom:0}
 .coll__filters.filter-rows{gap:0}
 .coll__filters.filter-rows > .chips{margin-top:2px}
+@media (min-width:998px){ .coll__filters.filter-rows > .chips{margin-top:12px} }
 
 .coll__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap-card);row-gap:48px}
 .coll__grid .card--pick,.coll__grid .card--wide{width:auto}
