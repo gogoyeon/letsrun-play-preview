@@ -190,7 +190,8 @@ html:not(.is-header-dark) .gnb__logo-mob .gnb__logo-img--white .logo-anim__depth
 .gnb__corp:hover{text-decoration:underline;text-underline-offset:3px}
 .gnb__corp:active{opacity:.55}
 
-.notice{--notice-side:max(var(--pad-page), calc((100% - var(--container)) / 2));position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0;
+:root{--notice-h:48px}
+.notice{--notice-side:max(var(--pad-page), calc((100% - var(--container)) / 2));position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:var(--notice-h);margin:0;
   padding:6px calc(var(--notice-side) + 36px);
   background:var(--yellow-500);color:var(--ink);border:0;border-radius:0}
 .notice--home[data-notice-id]:not(.is-on){display:none}
@@ -974,7 +975,8 @@ body[data-auth="guest"] [data-like]{display:none}
 
   .container{padding-inline:var(--pad-page)}
 
-  .notice{min-height:40px;padding:4px calc(var(--notice-side) + 28px)}
+  :root{--notice-h:40px}
+  .notice{padding:4px calc(var(--notice-side) + 28px)}
   .notice--home:has(+ main .hero){margin-bottom:8px}
   .notice__text{font-size:var(--fs-label)}
 

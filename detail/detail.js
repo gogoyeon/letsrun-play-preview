@@ -876,10 +876,11 @@ function refitInfoCard() { if (window.detailFitInfoSpan) window.detailFitInfoSpa
   function sync() {
     ticking = false;
     if (!mq.matches) { gnb.classList.remove("is-solid", "is-titled"); return; }
+    var edge = Math.round(gnb.getBoundingClientRect().top) + 56;
     var mediaBottom = mediaEl ? mediaEl.getBoundingClientRect().bottom : 0;
-    gnb.classList.toggle("is-solid", !mediaEl || mediaBottom <= 56);
+    gnb.classList.toggle("is-solid", !mediaEl || mediaBottom <= edge);
     var titleBottom = titleEl ? titleEl.getBoundingClientRect().bottom : 0;
-    gnb.classList.toggle("is-titled", titleBottom <= 56);
+    gnb.classList.toggle("is-titled", titleBottom <= edge);
   }
   function onScroll() { if (ticking) return; ticking = true; requestAnimationFrame(sync); }
   window.addEventListener("scroll", onScroll, { passive: true });
