@@ -7,6 +7,8 @@ html{scrollbar-gutter:stable}
 body{font-family:var(--font-sans);color:var(--ink);background:var(--white);line-height:var(--lh-base)}
 
 main{min-height:100vh}
+
+html.is-booting main{visibility:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
 img{max-width:100%;display:block}

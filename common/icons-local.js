@@ -1,5 +1,12 @@
 
 (function () {
+  if (!/\/home\//.test(location.pathname) && document.readyState === "loading") {
+    var root = document.documentElement, shown = false;
+    var show = function () { if (shown) return; shown = true; root.classList.remove("is-booting"); };
+    root.classList.add("is-booting");
+    document.addEventListener("DOMContentLoaded", show);
+    setTimeout(show, 3000);
+  }
   var me = document.currentScript, base = me && me.src ? me.src.replace(/icons-local\.js.*$/, "") : "../common/";
   if (location.protocol === "file:") {
     var link = document.createElement("link");
