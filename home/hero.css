@@ -183,6 +183,7 @@ html[data-hero-bg="photo"] .hero__slide{aspect-ratio:auto;height:clamp(min(100vw
   html[data-hero-pc="cards"] .playnow{display:none}
   html[data-hero-pc="cards"] main{overflow-x:clip}
   html[data-hero-pc="cards"] .hero-cards{position:relative;display:block;min-width:0;container-type:inline-size;--hc-gap:16px;--hc-move:.7s var(--ease-move)}
+  html[data-hero-pc="cards"] .hero.container:not(:has(.hero-cards))::after{content:"";display:block;grid-column:1/-1;aspect-ratio:2.4}
   .hero-cards__view{position:relative;
     --h:calc(100cqw / 2.4);--big:calc(var(--h) * 1.4);--small:calc(var(--h) * .875);--row:calc(var(--big) + var(--small) * 2 + var(--hc-gap) * 2);height:var(--h);
     clip-path:inset(0 calc(100% - var(--row)) 0 0);

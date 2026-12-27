@@ -7,8 +7,6 @@ html{scrollbar-gutter:stable}
 body{font-family:var(--font-sans);color:var(--ink);background:var(--white);line-height:var(--lh-base)}
 
 main{min-height:100vh}
-
-html.is-booting main{visibility:hidden}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
 img{max-width:100%;display:block}
@@ -196,7 +194,7 @@ html:not(.is-header-dark) .gnb__logo-mob .gnb__logo-img--white .logo-anim__depth
 .notice{--notice-side:max(var(--pad-page), calc((100% - var(--container)) / 2));position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:var(--notice-h);margin:0;
   padding:6px calc(var(--notice-side) + 36px);
   background:var(--yellow-500);color:var(--ink);border:0;border-radius:0}
-.notice--home[data-notice-id]:not(.is-on){display:none}
+.notice[data-notice-id]:not(.is-on){display:none}
 .notice__badge{font-size:var(--fs-badge);font-weight:600;background:var(--ink);color:var(--white);border-radius:999px;padding:0 9px;flex:none;line-height:22px}
 .notice__text{font-size:var(--fs-body-sm);font-weight:500;letter-spacing:-.01em;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notice__text :is(b,strong){font-weight:700}
@@ -638,6 +636,7 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
 .nav-hero__track.is-dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .nav-hero__track.is-dragging *{pointer-events:none}
 .nav-hero__slide{position:relative;display:block;flex:0 0 min(60vw,760px);width:min(60vw,760px);aspect-ratio:16/9;scroll-snap-align:center;overflow:hidden;border-radius:var(--r-hero)}
+.nav-hero__track:empty::before{content:"";flex:0 0 min(60vw,760px);aspect-ratio:16/9}
 .nav-hero__slide picture{position:absolute;inset:0;display:block}
 .nav-hero__slide img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -664,6 +663,7 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
     --hero-side:max(var(--hero-peek), calc((100% - var(--hero-card)) / 2));
     padding-inline:var(--hero-side);scroll-padding-inline:var(--hero-side)}
   .nav-hero__slide{flex-basis:var(--hero-card);width:var(--hero-card);aspect-ratio:7/8}
+  .nav-hero__track:empty::before{flex-basis:var(--hero-card);aspect-ratio:7/8}
   .nav-hero__arrow{display:none}
 }
 @media (prefers-reduced-motion: reduce){

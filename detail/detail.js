@@ -516,6 +516,7 @@ function refitInfoCard() { if (window.detailFitInfoSpan) window.detailFitInfoSpa
   var mediaEl = document.querySelector(".detail-hero__media[data-content-id]");
   var id = mediaEl ? mediaEl.getAttribute("data-content-id") : null;
   var info = document.querySelector(".detail-hero__info");
+  if (info) info.classList.add("is-cal-ready");
   if (!id || !info) return;
   var row = (window.SCHEDULE_DATA || []).filter(function (s) { return s.id === id; })[0];
   if (!row || !row.date) return;
@@ -864,6 +865,8 @@ function refitInfoCard() { if (window.detailFitInfoSpan) window.detailFitInfoSpa
     var park = /제주\s*목장/.test(text) ? "제주목장" : (/렛츠런파크\s*(서울|부산경남|제주|영천)/.exec(text) || [])[1];
     var src = Array.prototype.filter.call(document.querySelectorAll("#visitInfoPanel a"), function (a) { return a.textContent.trim() === park; })[0];
     if (!src) return true;
+    var has = value.querySelector(".detail-meta__map");
+    if (has) { has.href = src.href; return true; }
     var map = document.createElement("a"); map.className = "detail-meta__map"; map.href = src.href; map.target = "_blank"; map.rel = "noopener noreferrer";
     map.setAttribute("aria-label", park + " 위치 지도 보기, 새 창 열림");
     map.innerHTML = '지도 보기<i class="ico ico--arrow-up-right" aria-hidden="true"></i>';

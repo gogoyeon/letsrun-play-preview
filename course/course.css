@@ -25,3 +25,4 @@ button.card--wide{border:0;background:none;padding:0;text-align:left;font:inheri
 .course-empty{padding:120px var(--pad-page);text-align:center;color:var(--grey)}
 .course-empty__title{font-size:20px;font-weight:700;color:var(--ink);margin-bottom:8px}
 .course-empty__action{margin-top:20px}
+#courseDetailSummary:empty::before{content:"\00a0\A\00a0";white-space:pre}

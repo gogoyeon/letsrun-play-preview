@@ -7,3 +7,4 @@
   .hub-place__grid{grid-template-columns:repeat(2,1fr)}
 }
 
+@media (min-width:998px){.section__head:has(+ #feedChannelChips){min-height:40px;display:flex;flex-direction:column;justify-content:center}.section__head:has(+ #feedChannelChips) .section__head__top{min-height:40px;align-items:center}}
