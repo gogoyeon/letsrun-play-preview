@@ -7,6 +7,7 @@ html{scrollbar-gutter:stable}
 body{font-family:var(--font-sans);color:var(--ink);background:var(--white);line-height:var(--lh-base)}
 
 main{min-height:100vh}
+html.is-ready main{min-height:0}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
 img{max-width:100%;display:block}
@@ -699,7 +700,8 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
 .card__sub{font-size:var(--fs-body-sm);font-weight:400;color:var(--grey);margin-top:4px;padding-inline:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
 
 @supports (grid-template-rows:subgrid){
-  :root .coll__grid:not(.coll__grid--course){--card-rg:48px;row-gap:0;margin-bottom:calc(var(--card-rg) * -1)}
+  .coll__grid{--coll-card-rg:40px}
+  :root .coll__grid:not(.coll__grid--course){--card-rg:var(--coll-card-rg);row-gap:0;margin-bottom:calc(var(--card-rg) * -1)}
   .coll__grid:not(.coll__grid--course) > .card:not([data-paged]){display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);grid-row:span 5;row-gap:0;margin-bottom:var(--card-rg)}
   .coll__grid > .card > .card__media{grid-row:1}
   .coll__grid > .card > .card__title{grid-row:2}
@@ -707,8 +709,8 @@ html[data-input="pointer"] :where(.chip,.chip-dd__opt,.chip-dd__trigger,.filter-
   .coll__grid > .card > .card__meta{grid-row:4}
   .coll__grid > .card > .badge{grid-row:5;justify-self:start}
   .coll__grid > .card > .card__foot{grid-row:5}
-  @media (max-width:997px){ :root .coll__grid:not(.coll__grid--course){--card-rg:32px} }
-  @media (max-width:480px){ :root .coll__grid:not(.coll__grid--course){--card-rg:24px} }
+  @media (max-width:997px){ .coll__grid{--coll-card-rg:28px} }
+  @media (max-width:480px){ .coll__grid{--coll-card-rg:20px} }
 }
 
 .card__meta{font-size:var(--fs-label);font-weight:400;color:var(--grey);margin-top:4px;padding-inline:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}

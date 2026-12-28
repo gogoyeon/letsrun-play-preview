@@ -2,6 +2,13 @@
 
 (function () {
   "use strict";
+  function ready() { document.documentElement.classList.add("is-ready"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+
+(function () {
+  "use strict";
   var fns = [], ticking = false;
   function run() { ticking = false; for (var i = 0; i < fns.length; i++) fns[i](); }
   window.onScrollFrame = function (fn) {
